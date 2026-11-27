@@ -159,154 +159,41 @@ F:\EMBEX INTERNATIONAL PVT LTD\WEBSITE\EMBEX3601\EMBEX3601-FRONTEND\SRC
 |           index.js
 |           
 +---modules
-|   +---account
-|   |   \---account
-|   |       |   AccountPage.jsx
-|   |       |   
-|   |       +---constants
-|   |       |       account.constants.js
-|   |       |       account.messages.js
-|   |       |       
-|   |       +---services
-|   |       |       account.service.js
-|   |       |       
-|   |       +---store
-|   |       |       account.selectors.js
-|   |       |       account.slice.js
-|   |       |       account.thunks.js
-|   |       |       
-|   |       \---validations
-|   |               account.validation.js
-|   |               
-|   +---company
-|   |   |   CompanyPage.jsx
-|   |   |   
-|   |   +---constants
-|   |   |       company.constants.js
-|   |   |       company.messages.js
-|   |   |       
-|   |   +---services
-|   |   |       company.service.js
-|   |   |       
-|   |   +---store
-|   |   |       company.selectors.js
-|   |   |       company.slice.js
-|   |   |       company.thunks.js
-|   |   |       
-|   |   \---validations
-|   |           company.validation.js
-|   |           
 |   +---identity
-|   |   +---auth
-|   |   |   +---components
-|   |   |   |       AuthenticationBootstrap.jsx
-|   |   |   |       
-|   |   |   +---constants
-|   |   |   |       authentication.constants.js
-|   |   |   |       authentication.messages.js
-|   |   |   |       
-|   |   |   +---hooks
-|   |   |   |       useAuthentication.js
-|   |   |   |       
-|   |   |   +---pages
-|   |   |   |   +---login
-|   |   |   |   |       Login.jsx
-|   |   |   |   |       login.scss
-|   |   |   |   |       
-|   |   |   |   +---register
-|   |   |   |   |       Register.jsx
-|   |   |   |   |       register.scss
-|   |   |   |   |       
-|   |   |   |   \---verify-email
-|   |   |   |           verify-email.scss
-|   |   |   |           VerifyEmail.jsx
-|   |   |   |           
-|   |   |   +---services
-|   |   |   |       authentication.service.js
-|   |   |   |       
-|   |   |   +---store
-|   |   |   |       authentication.selectors.js
-|   |   |   |       authentication.slice.js
-|   |   |   |       authentication.thunks.js
-|   |   |   |       
-|   |   |   \---validations
-|   |   |           authentication.validation.js
-|   |   |           
-|   |   \---user
-|   |       |   UserPage.jsx
-|   |       |   
-|   |       +---constants
-|   |       |       user.constants.js
-|   |       |       user.messages.js
+|   |   \---auth
+|   |       +---components
+|   |       |       AuthenticationBootstrap.jsx
 |   |       |       
+|   |       +---constants
+|   |       |       authentication.constants.js
+|   |       |       authentication.messages.js
+|   |       |       
+|   |       +---hooks
+|   |       |       useAuthentication.js
+|   |       |       
+|   |       +---pages
+|   |       |   +---login
+|   |       |   |       Login.jsx
+|   |       |   |       login.scss
+|   |       |   |       
+|   |       |   +---register
+|   |       |   |       Register.jsx
+|   |       |   |       register.scss
+|   |       |   |       
+|   |       |   \---verify-email
+|   |       |           verify-email.scss
+|   |       |           VerifyEmail.jsx
+|   |       |           
 |   |       +---services
-|   |       |       user.service.js
+|   |       |       authentication.service.js
 |   |       |       
 |   |       +---store
-|   |       |       user.selectors.js
-|   |       |       user.slice.js
-|   |       |       user.thunks.js
+|   |       |       authentication.selectors.js
+|   |       |       authentication.slice.js
+|   |       |       authentication.thunks.js
 |   |       |       
 |   |       \---validations
-|   |               user.validation.js
-|   |               
-|   +---platform
-|   |   +---feature
-|   |   |   |   FeaturePage.jsx
-|   |   |   |   
-|   |   |   +---constants
-|   |   |   |       feature.constants.js
-|   |   |   |       feature.messages.js
-|   |   |   |       
-|   |   |   +---services
-|   |   |   |       feature.service.js
-|   |   |   |       
-|   |   |   +---store
-|   |   |   |       feature.selectors.js
-|   |   |   |       feature.slice.js
-|   |   |   |       feature.thunks.js
-|   |   |   |       
-|   |   |   \---validations
-|   |   |           feature.validation.js
-|   |   |           
-|   |   +---plan-feature
-|   |   |   |   PlanFeaturePage.jsx
-|   |   |   |   
-|   |   |   +---constants
-|   |   |   |       plan-feature.constants.js
-|   |   |   |       plan-feature.messages.js
-|   |   |   |       
-|   |   |   +---services
-|   |   |   |       plan-feature.service.js
-|   |   |   |       
-|   |   |   +---store
-|   |   |   |       plan-feature.selectors.js
-|   |   |   |       plan-feature.slice.js
-|   |   |   |       plan-feature.thunks.js
-|   |   |   |       
-|   |   |   \---validations
-|   |   |           plan-feature.validation.js
-|   |   |           
-|   |   +---subscription-payment
-|   |   |       PendingManualPaymentsPage.jsx
-|   |   |       
-|   |   \---subscription-plan
-|   |       |   SubscriptionPlanPage.jsx
-|   |       |   
-|   |       +---constants
-|   |       |       subscription-plan.constants.js
-|   |       |       subscription-plan.messages.js
-|   |       |       
-|   |       +---services
-|   |       |       subscription-plan.service.js
-|   |       |       
-|   |       +---store
-|   |       |       subscription-plan.selectors.js
-|   |       |       subscription-plan.slice.js
-|   |       |       subscription-plan.thunks.js
-|   |       |       
-|   |       \---validations
-|   |               subscription-plan.validation.js
+|   |               authentication.validation.js
 |   |               
 |   +---profile
 |   |   |   profile.scss
@@ -320,46 +207,11 @@ F:\EMBEX INTERNATIONAL PVT LTD\WEBSITE\EMBEX3601\EMBEX3601-FRONTEND\SRC
 |   |           profile.slice.js
 |   |           profile.thunks.js
 |   |           
-|   +---public
-|   |   \---pages
-|   |       \---not-found
-|   |               index.js
-|   |               NotFound.jsx
-|   |               
-|   +---subscription
-|   |   |   CustomerSubscriptionPlansPage.jsx
-|   |   |   SubscriptionCheckoutPage.jsx
-|   |   |   
-|   |   +---services
-|   |   |       subscription-payment.service.js
-|   |   |       subscription.service.js
-|   |   |       
-|   |   \---store
-|   |           subscription-payment.selectors.js
-|   |           subscription-payment.slice.js
-|   |           subscription-payment.thunks.js
-|   |           subscription.selectors.js
-|   |           subscription.slice.js
-|   |           subscription.thunks.js
-|   |           
-|   \---workspace
-|       \---workspace
-|           |   WorkspacePage.jsx
-|           |   
-|           +---constants
-|           |       workspace.constants.js
-|           |       workspace.messages.js
-|           |       
-|           +---services
-|           |       workspace.service.js
-|           |       
-|           +---store
-|           |       workspace.selectors.js
-|           |       workspace.slice.js
-|           |       workspace.thunks.js
-|           |       
-|           \---validations
-|                   workspace.validation.js
+|   \---public
+|       \---pages
+|           \---not-found
+|                   index.js
+|                   NotFound.jsx
 |                   
 +---router
 |       index.jsx

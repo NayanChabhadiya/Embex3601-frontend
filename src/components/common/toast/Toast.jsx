@@ -16,6 +16,38 @@ const DEFAULT_TITLES = {
   info: "Information",
 };
 
+const toDisplayText = (value) => {
+  if (value === null || value === undefined || value === false) {
+    return "";
+  }
+
+  if (typeof value === "string" || typeof value === "number") {
+    return String(value);
+  }
+
+  if (Array.isArray(value)) {
+    return value.map(toDisplayText).filter(Boolean).join(", ");
+  }
+
+  if (typeof value === "object") {
+    if (typeof value.message === "string") {
+      return value.message;
+    }
+
+    if (typeof value.error === "string") {
+      return value.error;
+    }
+
+    try {
+      return JSON.stringify(value);
+    } catch {
+      return "An unexpected error occurred.";
+    }
+  }
+
+  return String(value);
+};
+
 function Toast({
   type = "info",
   title,
@@ -26,6 +58,10 @@ function Toast({
   showClose = true,
 }) {
   const toastType = ICONS[type] ? type : "info";
+
+  const displayTitle = toDisplayText(title) || DEFAULT_TITLES[toastType];
+
+  const displayMessage = toDisplayText(message);
 
   useEffect(() => {
     if (!onClose || duration <= 0) {
@@ -49,9 +85,11 @@ function Toast({
       </div>
 
       <div className="toast__content">
-        <div className="toast__title">{title || DEFAULT_TITLES[toastType]}</div>
+        <div className="toast__title">{displayTitle}</div>
 
-        {message && <div className="toast__message">{message}</div>}
+        {displayMessage && (
+          <div className="toast__message">{displayMessage}</div>
+        )}
       </div>
 
       {(action || showClose) && (

@@ -13,17 +13,7 @@ import ProtectedRoutes from "./ProtectedRoutes.jsx";
 import PlatformAdminRoute from "./PlatformAdminRoute.jsx";
 import Dashboard from "../dashboard/customer/Dashboard.jsx";
 import ProfilePage from "../modules/profile/ProfilePage.jsx";
-import UserPage from "../modules/identity/user/UserPage.jsx";
-import SubscriptionPlanPage from "../modules/platform/subscription-plan/SubscriptionPlanPage.jsx";
-import CustomerSubscriptionPlansPage from "../modules/subscription/CustomerSubscriptionPlansPage.jsx";
-import SubscriptionCheckoutPage from "../modules/subscription/SubscriptionCheckoutPage.jsx";
 
-import FeaturePage from "../modules/platform/feature/FeaturePage.jsx";
-import PlanFeaturePage from "../modules/platform/plan-feature/PlanFeaturePage.jsx";
-import PendingManualPaymentsPage from "../modules/platform/subscription-payment/PendingManualPaymentsPage.jsx";
-import AccountPage from "../modules/account/account/AccountPage.jsx";
-import WorkspacePage from "../modules/workspace/workspace/WorkspacePage.jsx";
-import CompanyPage from "../modules/company/CompanyPage.jsx";
 
 const router = createBrowserRouter([
   // PUBLIC ROUTES
@@ -64,38 +54,6 @@ const router = createBrowserRouter([
             path: "/profile",
             element: <ProfilePage />,
           },
-          // -----------------------------------------------------------------
-          // Customer Subscription Plans
-          // -----------------------------------------------------------------
-          {
-            path: "/subscription",
-            element: <CustomerSubscriptionPlansPage />,
-          },
-          {
-            path: "/subscription/:planId",
-            element: <SubscriptionCheckoutPage />,
-          },
-          // -----------------------------------------------------------------
-          // Accounts
-          // -----------------------------------------------------------------
-          {
-            path: "/accounts",
-            element: <AccountPage />,
-          },
-          // -----------------------------------------------------------------
-          // Workspaces
-          // -----------------------------------------------------------------
-          {
-            path: "/workspaces",
-            element: <WorkspacePage />,
-          },
-          // -----------------------------------------------------------------
-          // Companies
-          // -----------------------------------------------------------------
-          {
-            path: "/companies",
-            element: <CompanyPage />,
-          },
         ],
       },
 
@@ -105,34 +63,7 @@ const router = createBrowserRouter([
         children: [
           {
             element: <AppLayout />,
-            children: [
-              // Platform Admin routes will be added here.
-              // Example:
-              {
-                path: "/users",
-                element: <UserPage />,
-              },
-              // Subscription Plans
-              {
-                path: "/subscription-plans",
-                element: <SubscriptionPlanPage />,
-              },
-              // Features
-              {
-                path: "/features",
-                element: <FeaturePage />,
-              },
-              // Plan Features
-              {
-                path: "/plan-features",
-                element: <PlanFeaturePage />,
-              },
-              // Pending Manual Payments
-              {
-                path: "/pending-manual-payments",
-                element: <PendingManualPaymentsPage />,
-              },
-            ],
+            children: [],
           },
         ],
       },
