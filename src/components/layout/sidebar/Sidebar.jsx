@@ -12,8 +12,8 @@ import { SIDEBAR_MENU } from "./config/sidebar-menu";
 import { isSidebarSectionActive } from "./utils/is-sidebar-section-active";
 import { filterSidebarMenu } from "./utils/filter-sidebar-menu";
 
-import { selectCurrentUser } from "../../../modules/identity/auth/store/authentication.selectors.js";
-import AUTHENTICATION_CONSTANTS from "../../../modules/identity/auth/constants/authentication.constants.js";
+import { selectCurrentUser } from "../../../modules/identity/auth/store/auth.selectors.js";
+import { AUTH_USER_TYPE } from "../../../modules/identity/auth/constants/auth.constants.js";
 
 function Sidebar() {
   const location = useLocation();
@@ -28,8 +28,7 @@ function Sidebar() {
   // Platform Admin Access
   // ---------------------------------------------------------------------------
 
-  const isPlatformAdmin =
-    currentUser?.type === AUTHENTICATION_CONSTANTS.USER_TYPES.PLATFORM_ADMIN;
+  const isPlatformAdmin = currentUser?.type === AUTH_USER_TYPE.PLATFORM_ADMIN;
 
   // ---------------------------------------------------------------------------
   // Filter Sidebar Menu

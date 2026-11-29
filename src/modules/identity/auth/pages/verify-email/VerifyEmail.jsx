@@ -1,55 +1,53 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
+import { useDispatch, useSelector } from "react-redux";
 import { useNavigate, useSearchParams } from "react-router-dom";
 
-import useAuthentication from "../../hooks/useAuthentication.js";
-import AUTH_MESSAGES from "../../constants/authentication.messages.js";
+import { verifyUserEmail } from "../../store/auth.thunks.js";
+
+import { resetEmailVerificationState } from "../../store/auth.slice.js";
+
+import {
+  selectEmailVerificationStatus,
+  selectEmailVerificationError,
+  selectEmailVerificationState,
+} from "../../store/auth.selectors.js";
+
+import { AUTH_REQUEST_STATUS } from "../../constants/auth.constants.js";
+import { AUTH_MESSAGES } from "../../constants/auth.messages.js";
+
+import AuthValidation from "../../validations/auth.validation.js";
 
 import "./verify-email.scss";
 
 const VerifyEmail = () => {
+  const dispatch = useDispatch();
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
 
-  const { verifyEmail } = useAuthentication();
+  const token = searchParams.get("token");
 
-  const [status, setStatus] = useState("loading");
-  const [message, setMessage] = useState("");
+  const verificationStarted = useRef(null);
 
-  const verificationStarted = useRef(false);
+  const status = useSelector(selectEmailVerificationStatus);
+  const error = useSelector(selectEmailVerificationError);
+  const verificationState = useSelector(selectEmailVerificationState);
+
+  const tokenError = AuthValidation.validateVerifyEmail(token);
 
   useEffect(() => {
-    if (verificationStarted.current) {
+    if (tokenError) {
       return;
     }
 
-    verificationStarted.current = true;
-
-    const token = searchParams.get("token");
-
-    if (!token) {
-      setStatus("error");
-      setMessage(AUTH_MESSAGES.EMAIL_VERIFICATION_FAILED);
+    if (verificationStarted.current === token) {
       return;
     }
 
-    const verify = async () => {
-      const result = await verifyEmail({ token });
+    verificationStarted.current = token;
 
-      if (result.success) {
-        setStatus("success");
-        setMessage(
-          result.data?.message || AUTH_MESSAGES.EMAIL_VERIFICATION_SUCCESS,
-        );
-
-        return;
-      }
-
-      setStatus("error");
-      setMessage(result.error || AUTH_MESSAGES.EMAIL_VERIFICATION_FAILED);
-    };
-
-    verify();
-  }, [searchParams, verifyEmail]);
+    dispatch(resetEmailVerificationState());
+    dispatch(verifyUserEmail(token));
+  }, [dispatch, token, tokenError]);
 
   // ---------------------------------------------------------------------------
   // Navigation
@@ -64,10 +62,27 @@ const VerifyEmail = () => {
   };
 
   // ---------------------------------------------------------------------------
+  // Derived State
+  // ---------------------------------------------------------------------------
+
+  const isLoading =
+    !tokenError &&
+    (status === AUTH_REQUEST_STATUS.IDLE ||
+      status === AUTH_REQUEST_STATUS.LOADING);
+
+  const isSuccess = status === AUTH_REQUEST_STATUS.SUCCEEDED;
+
+  const message =
+    verificationState.message ||
+    error ||
+    tokenError ||
+    AUTH_MESSAGES.EMAIL_VERIFICATION_FAILED;
+
+  // ---------------------------------------------------------------------------
   // Loading
   // ---------------------------------------------------------------------------
 
-  if (status === "loading") {
+  if (isLoading) {
     return (
       <div className="verify-email">
         <div className="verify-email__card">
@@ -104,7 +119,7 @@ const VerifyEmail = () => {
   // Success
   // ---------------------------------------------------------------------------
 
-  if (status === "success") {
+  if (isSuccess) {
     return (
       <div className="verify-email">
         <div className="verify-email__card">
@@ -159,7 +174,7 @@ const VerifyEmail = () => {
 
           <p className="verify-email__brand-description">
             Verification links are secure and time-limited. If your link has
-            expired, you can register again or request a new verification email.
+            expired, you can request a new verification email.
           </p>
         </div>
 
@@ -168,9 +183,7 @@ const VerifyEmail = () => {
 
           <h2 className="verify-email__title">Verification failed</h2>
 
-          <p className="verify-email__message">
-            {message || "This verification link is invalid or expired."}
-          </p>
+          <p className="verify-email__message">{message}</p>
 
           <div className="verify-email__actions">
             <button

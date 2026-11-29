@@ -162,14 +162,11 @@ F:\EMBEX INTERNATIONAL PVT LTD\WEBSITE\EMBEX3601\EMBEX3601-FRONTEND\SRC
 |   +---identity
 |   |   \---auth
 |   |       +---components
-|   |       |       AuthenticationBootstrap.jsx
+|   |       |       AuthBootstrap.jsx
 |   |       |       
 |   |       +---constants
-|   |       |       authentication.constants.js
-|   |       |       authentication.messages.js
-|   |       |       
-|   |       +---hooks
-|   |       |       useAuthentication.js
+|   |       |       auth.constants.js
+|   |       |       auth.messages.js
 |   |       |       
 |   |       +---pages
 |   |       |   +---login
@@ -185,15 +182,15 @@ F:\EMBEX INTERNATIONAL PVT LTD\WEBSITE\EMBEX3601\EMBEX3601-FRONTEND\SRC
 |   |       |           VerifyEmail.jsx
 |   |       |           
 |   |       +---services
-|   |       |       authentication.service.js
+|   |       |       auth.service.js
 |   |       |       
 |   |       +---store
-|   |       |       authentication.selectors.js
-|   |       |       authentication.slice.js
-|   |       |       authentication.thunks.js
+|   |       |       auth.selectors.js
+|   |       |       auth.slice.js
+|   |       |       auth.thunks.js
 |   |       |       
 |   |       \---validations
-|   |               authentication.validation.js
+|   |               auth.validation.js
 |   |               
 |   +---profile
 |   |   |   profile.scss
@@ -222,6 +219,7 @@ F:\EMBEX INTERNATIONAL PVT LTD\WEBSITE\EMBEX3601\EMBEX3601-FRONTEND\SRC
 +---services
 |   \---api
 |           apiClient.js
+|           auth-runtime.js
 |           endpoints.js
 |           interceptors.js
 |           

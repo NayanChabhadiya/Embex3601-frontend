@@ -1,32 +1,17 @@
 import { Navigate, Outlet, useLocation } from "react-router-dom";
-import useAuthentication from "../modules/identity/auth/hooks/useAuthentication";
+import { useSelector } from "react-redux";
 
+import { selectIsAuthenticated } from "../modules/identity/auth/store/auth.selectors.js";
 
 function ProtectedRoutes() {
   const location = useLocation();
 
-  const { isAuthenticated, isLoading } = useAuthentication();
+  const isAuthenticated = useSelector(selectIsAuthenticated);
 
-  // Authentication state is still being resolved.
-  // Do not redirect prematurely.
-  if (isLoading) {
-    return null;
-  }
-
-  // User is not authenticated.
   if (!isAuthenticated) {
-    return (
-      <Navigate
-        to="/login"
-        replace
-        state={{
-          from: location,
-        }}
-      />
-    );
+    return <Navigate to="/login" replace state={{ from: location }} />;
   }
 
-  // User is authenticated.
   return <Outlet />;
 }
 

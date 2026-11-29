@@ -1,29 +1,45 @@
 import { useState } from "react";
+import { useDispatch, useSelector } from "react-redux";
+import { useNavigate } from "react-router-dom";
 
 import Input from "../../../../../components/common/form/input/Input";
 import Button from "../../../../../components/common/button/Button";
 import { useToast } from "../../../../../components/common/toast/ToastProvider.jsx";
 
-import useAuthentication from "../../hooks/useAuthentication.js";
-import AUTHENTICATION_VALIDATION from "../../validations/authentication.validation.js";
-import AUTH_MESSAGES from "../../constants/authentication.messages.js";
+import { registerUser } from "../../store/auth.thunks.js";
+import {
+  selectRegistrationLoading,
+  selectRegistrationErrorDetails,
+} from "../../store/auth.selectors.js";
+
+import { resetRegistrationState } from "../../store/auth.slice.js";
+
+import AuthValidation from "../../validations/auth.validation.js";
+import { AUTH_MESSAGES } from "../../constants/auth.messages.js";
 
 import "./register.scss";
 
+const INITIAL_FORM_DATA = {
+  firstName: "",
+  lastName: "",
+  email: "",
+  mobile: "",
+  password: "",
+  confirmPassword: "",
+};
+
 const Register = () => {
-  const { register, isLoading } = useAuthentication();
+  const dispatch = useDispatch();
+  const navigate = useNavigate();
+
+  const isLoading = useSelector(selectRegistrationLoading);
+  const serverErrors = useSelector(selectRegistrationErrorDetails);
+
   const { showToast } = useToast();
 
-  const [formData, setFormData] = useState({
-    firstName: "",
-    lastName: "",
-    email: "",
-    mobile: "",
-    password: "",
-    confirmPassword: "",
-  });
-
+  const [formData, setFormData] = useState(INITIAL_FORM_DATA);
   const [errors, setErrors] = useState({});
+  const [successMessage, setSuccessMessage] = useState("");
 
   const handleChange = (event) => {
     const { name, value } = event.target;
@@ -38,68 +54,73 @@ const Register = () => {
       [name]: "",
       form: "",
     }));
+
+    setSuccessMessage("");
   };
 
   const handleSubmit = async (event) => {
     event.preventDefault();
 
-    if (isLoading) {
-      return;
-    }
+    if (isLoading) return;
 
-    const validationErrors =
-      AUTHENTICATION_VALIDATION.validateRegister(formData);
+    setSuccessMessage("");
+
+    const validationErrors = AuthValidation.validateRegister(formData);
 
     setErrors(validationErrors);
 
-    if (Object.keys(validationErrors).length > 0) {
-      return;
-    }
+    if (Object.keys(validationErrors).length > 0) return;
 
     const payload = {
       firstName: formData.firstName.trim(),
       lastName: formData.lastName.trim(),
-      email: formData.email.trim(),
-      mobile: formData.mobile.trim(),
+      email: formData.email.trim().toLowerCase(),
       password: formData.password,
+      confirmPassword: formData.confirmPassword,
+      ...(formData.mobile.trim() ? { mobile: formData.mobile.trim() } : {}),
     };
 
-    const result = await register(payload);
+    try {
+      const result = await dispatch(registerUser(payload)).unwrap();
 
-    if (!result.success) {
+      setFormData(INITIAL_FORM_DATA);
+      setErrors({});
+
+      dispatch(resetRegistrationState());
+
+      setSuccessMessage(result?.message || AUTH_MESSAGES.REGISTRATION_SUCCESS);
+
+      showToast({
+        type: "success",
+        title: "Registration Successful",
+        message: result?.message || AUTH_MESSAGES.REGISTRATION_SUCCESS,
+      });
+    } catch (error) {
+      const fieldErrors = {};
+
+      if (Array.isArray(error?.details)) {
+        error.details.forEach((item) => {
+          if (item.field) {
+            fieldErrors[item.field] = item.message;
+          }
+        });
+      }
+
       setErrors({
-        form: result.error || AUTH_MESSAGES.REGISTRATION_FAILED,
+        ...fieldErrors,
+        form: error?.message || AUTH_MESSAGES.REGISTRATION_FAILED,
       });
 
       showToast({
         type: "error",
         title: "Registration Failed",
-        message: result.error || AUTH_MESSAGES.REGISTRATION_FAILED,
+        message: error?.message || AUTH_MESSAGES.REGISTRATION_FAILED,
       });
-
-      return;
     }
+  };
 
-    showToast({
-      type: "success",
-      title: "Registration Successful",
-      message: AUTH_MESSAGES.REGISTRATION_SUCCESS,
-    });
-
-    setFormData({
-      firstName: "",
-      lastName: "",
-      email: "",
-      mobile: "",
-      password: "",
-      confirmPassword: "",
-    });
-
-    setErrors({});
-
-    window.setTimeout(() => {
-      window.location.href = "/login";
-    }, 1200);
+  const handleSignIn = () => {
+    navigate("/login");
   };
 
   return (
@@ -183,6 +204,12 @@ const Register = () => {
               </div>
             )}
 
+            {successMessage && (
+              <div className="register-form__terms">
+                <span>{successMessage}</span>
+              </div>
+            )}
+
             <form onSubmit={handleSubmit} noValidate>
               <div className="register-form__section">
                 <div className="register-form__section-title">
@@ -200,6 +227,7 @@ const Register = () => {
                       error={errors.firstName}
                       required
                       disabled={isLoading}
+                      autoComplete="given-name"
                     />
                   </div>
 
@@ -213,6 +241,7 @@ const Register = () => {
                       error={errors.lastName}
                       required
                       disabled={isLoading}
+                      autoComplete="family-name"
                     />
                   </div>
                 </div>
@@ -229,6 +258,7 @@ const Register = () => {
                       error={errors.email}
                       required
                       disabled={isLoading}
+                      autoComplete="email"
                     />
                   </div>
 
@@ -241,8 +271,8 @@ const Register = () => {
                       onChange={handleChange}
                       placeholder="Enter mobile number"
                       error={errors.mobile}
-                      required
                       disabled={isLoading}
+                      autoComplete="tel"
                     />
                   </div>
                 </div>
@@ -265,6 +295,7 @@ const Register = () => {
                       error={errors.password}
                       required
                       disabled={isLoading}
+                      autoComplete="new-password"
                     />
                   </div>
 
@@ -279,6 +310,7 @@ const Register = () => {
                       error={errors.confirmPassword}
                       required
                       disabled={isLoading}
+                      autoComplete="new-password"
                     />
                   </div>
                 </div>
@@ -295,8 +327,10 @@ const Register = () => {
                 type="submit"
                 className="register-form__submit"
                 disabled={isLoading}
+                loading={isLoading}
+                loadingText="Creating Account..."
               >
-                {isLoading ? "Creating Account..." : "Create Account"}
+                Create Account
               </Button>
             </form>
 
@@ -306,9 +340,7 @@ const Register = () => {
               <button
                 type="button"
                 className="register-form__login-link"
-                onClick={() => {
-                  window.location.href = "/login";
-                }}
+                onClick={handleSignIn}
                 disabled={isLoading}
               >
                 Sign In

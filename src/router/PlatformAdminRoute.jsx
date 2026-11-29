@@ -1,37 +1,27 @@
 import { Navigate, Outlet, useLocation } from "react-router-dom";
+import { useSelector } from "react-redux";
 
-import useAuthentication from "../modules/identity/auth/hooks/useAuthentication.js";
-import AUTHENTICATION_CONSTANTS from "../modules/identity/auth/constants/authentication.constants.js";
+import {
+  selectCurrentUser,
+  selectIsAuthenticated,
+} from "../modules/identity/auth/store/auth.selectors.js";
+
+import { AUTH_USER_TYPE } from "../modules/identity/auth/constants/auth.constants.js";
 
 function PlatformAdminRoute() {
   const location = useLocation();
 
-  const { user, isAuthenticated, isLoading } = useAuthentication();
+  const user = useSelector(selectCurrentUser);
+  const isAuthenticated = useSelector(selectIsAuthenticated);
 
-  // Authentication is still being resolved.
-  if (isLoading) {
-    return null;
-  }
-
-  // User is not authenticated.
   if (!isAuthenticated || !user) {
-    return (
-      <Navigate
-        to="/login"
-        replace
-        state={{
-          from: location,
-        }}
-      />
-    );
+    return <Navigate to="/login" replace state={{ from: location }} />;
   }
 
-  // Platform Admin Authorization
-  if (user.type !== AUTHENTICATION_CONSTANTS.USER_TYPES.PLATFORM_ADMIN) {
+  if (user.type !== AUTH_USER_TYPE.PLATFORM_ADMIN) {
     return <Navigate to="/" replace />;
   }
 
-  // Authorized Platform Admin
   return <Outlet />;
 }
 

@@ -5,13 +5,15 @@ import { useSelector, useDispatch } from "react-redux";
 import "./header.scss";
 
 import Badge from "../../common/badge/Badge.jsx";
-import { logout } from "../../../modules/identity/auth/store/authentication.thunks.js";
+
+import { logoutUser } from "../../../modules/identity/auth/store/auth.thunks.js";
+import { selectCurrentUser } from "../../../modules/identity/auth/store/auth.selectors.js";
 
 function Header() {
   const navigate = useNavigate();
   const dispatch = useDispatch();
 
-  const user = useSelector((state) => state.authentication?.user);
+  const user = useSelector(selectCurrentUser);
 
   const [isAccountMenuOpen, setIsAccountMenuOpen] = useState(false);
 
@@ -23,6 +25,7 @@ function Header() {
 
   const displayName =
     [user?.firstName, user?.lastName].filter(Boolean).join(" ") ||
+    user?.displayName ||
     user?.name ||
     user?.email ||
     "User";
@@ -71,17 +74,13 @@ function Header() {
     setIsAccountMenuOpen(false);
 
     try {
-      await dispatch(logout()).unwrap();
+      await dispatch(logoutUser()).unwrap();
 
       navigate("/login", {
         replace: true,
       });
     } catch (error) {
       console.error("Logout failed:", error);
-
-      navigate("/login", {
-        replace: true,
-      });
     }
   };
 
@@ -95,24 +94,12 @@ function Header() {
 
   return (
     <header className="app-header">
-      {/* ------------------------------------------------------------------ */}
-      {/* Left */}
-      {/* ------------------------------------------------------------------ */}
-
       <div className="app-header__left">
         <span className="app-header__title">Embex360</span>
       </div>
 
-      {/* ------------------------------------------------------------------ */}
-      {/* Right */}
-      {/* ------------------------------------------------------------------ */}
-
       <div className="app-header__right">
         <div className="app-header__account" ref={accountMenuRef}>
-          {/* -------------------------------------------------------------- */}
-          {/* Account Trigger */}
-          {/* -------------------------------------------------------------- */}
-
           <button
             type="button"
             className={`app-header__account-trigger ${
@@ -141,14 +128,8 @@ function Header() {
             </span>
           </button>
 
-          {/* -------------------------------------------------------------- */}
-          {/* Account Dropdown */}
-          {/* -------------------------------------------------------------- */}
-
           {isAccountMenuOpen && (
             <div className="app-header__account-menu" role="menu">
-              {/* User Summary */}
-
               <div className="app-header__menu-user">
                 <div className="app-header__menu-avatar">
                   {displayName.charAt(0).toUpperCase()}
@@ -165,8 +146,6 @@ function Header() {
 
               <div className="app-header__menu-divider" />
 
-              {/* Profile */}
-
               <button
                 type="button"
                 className="app-header__menu-item"
@@ -174,13 +153,10 @@ function Header() {
                 role="menuitem"
               >
                 <span className="app-header__menu-icon">👤</span>
-
                 <span>Profile</span>
               </button>
 
               <div className="app-header__menu-divider" />
-
-              {/* Logout */}
 
               <button
                 type="button"
@@ -189,7 +165,6 @@ function Header() {
                 role="menuitem"
               >
                 <span className="app-header__menu-icon">↪</span>
-
                 <span>Logout</span>
               </button>
             </div>

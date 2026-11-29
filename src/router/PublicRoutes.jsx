@@ -1,27 +1,19 @@
 import { Navigate, Outlet, useLocation } from "react-router-dom";
-import useAuthentication from "../modules/identity/auth/hooks/useAuthentication";
+import { useSelector } from "react-redux";
 
+import { selectIsAuthenticated } from "../modules/identity/auth/store/auth.selectors.js";
 
 function PublicRoutes() {
   const location = useLocation();
 
-  const { isAuthenticated, isLoading } = useAuthentication();
+  const isAuthenticated = useSelector(selectIsAuthenticated);
 
-  // Authentication state is still being resolved.
-  // Do not redirect before authentication status is known.
-  if (isLoading) {
-    return null;
-  }
-
-  // Already authenticated
   if (isAuthenticated) {
     const redirectTo = location.state?.from?.pathname || "/";
 
     return <Navigate to={redirectTo} replace />;
   }
 
-  // Not authenticated
-  // Allow public route
   return <Outlet />;
 }
 

@@ -1,19 +1,24 @@
 import { useState } from "react";
+import { useDispatch, useSelector } from "react-redux";
 
 import Checkbox from "../../../../../components/common/form/checkbox/Checkbox.jsx";
 import { Input } from "../../../../../components/common/index.js";
 import Button from "../../../../../components/common/button/Button.jsx";
 import { useToast } from "../../../../../components/common/toast/ToastProvider.jsx";
 
-import useAuthentication from "../../hooks/useAuthentication.js";
-import AUTHENTICATION_VALIDATION from "../../validations/authentication.validation.js";
-import AUTH_MESSAGES from "../../constants/authentication.messages.js";
+import { loginUser } from "../../store/auth.thunks.js";
+import { selectLoginLoading } from "../../store/auth.selectors.js";
+
+import AuthValidation from "../../validations/auth.validation.js";
+import { AUTH_MESSAGES } from "../../constants/auth.messages.js";
 
 import "./login.scss";
 
 function Login() {
-  const { login, isLoading, error } = useAuthentication();
+  const dispatch = useDispatch();
   const { showToast } = useToast();
+
+  const isLoading = useSelector(selectLoginLoading);
 
   const [formData, setFormData] = useState({
     email: "",
@@ -23,7 +28,10 @@ function Login() {
 
   const [formErrors, setFormErrors] = useState({});
 
+  // ---------------------------------------------------------------------------
   // Handle Input Change
+  // ---------------------------------------------------------------------------
+
   const handleChange = (event) => {
     const { name, value, type, checked } = event.target;
 
@@ -38,11 +46,14 @@ function Login() {
     }));
   };
 
+  // ---------------------------------------------------------------------------
   // Handle Login
+  // ---------------------------------------------------------------------------
+
   const handleSubmit = async (event) => {
     event.preventDefault();
 
-    const validationErrors = AUTHENTICATION_VALIDATION.validateLogin(formData);
+    const validationErrors = AuthValidation.validateLogin(formData);
 
     setFormErrors(validationErrors);
 
@@ -50,27 +61,32 @@ function Login() {
       return;
     }
 
-    const result = await login({
-      email: formData.email.trim(),
-      password: formData.password,
-    });
+    try {
+      await dispatch(
+        loginUser({
+          email: formData.email.trim().toLowerCase(),
+          password: formData.password,
+          rememberMe: formData.rememberMe,
+        }),
+      ).unwrap();
 
-    if (result.success) {
       showToast({
         type: "success",
         title: "Login Successful",
         message: AUTH_MESSAGES.LOGIN_SUCCESS,
       });
-
-      return;
+    } catch (error) {
+      showToast({
+        type: "error",
+        title: "Login Failed",
+        message: error?.message || AUTH_MESSAGES.INVALID_CREDENTIALS,
+      });
     }
-
-    showToast({
-      type: "error",
-      title: "Login Failed",
-      message: result.error || AUTH_MESSAGES.INVALID_CREDENTIALS,
-    });
   };
+
+  // ---------------------------------------------------------------------------
+  // Render
+  // ---------------------------------------------------------------------------
 
   return (
     <main className="login-page">
@@ -83,6 +99,7 @@ function Login() {
       <div className="login-page__container">
         <section className="login-card">
           {/* Brand / Intro */}
+
           <div className="login-card__intro">
             <div className="login-brand">
               <div className="login-brand__mark">E</div>
@@ -114,6 +131,7 @@ function Login() {
           </div>
 
           {/* Login Form */}
+
           <div className="login-card__form-section">
             <div className="login-form-header">
               <h2>Sign in</h2>
@@ -189,6 +207,7 @@ function Login() {
                 Sign in to Embex360
               </Button>
             </form>
+
             <div className="login-form__register">
               <span>Don't have an account?</span>
 

@@ -1,13 +1,13 @@
 import { RouterProvider } from "react-router-dom";
 
 import router from "./router/index.jsx";
-import AuthenticationBootstrap from "./modules/identity/auth/components/AuthenticationBootstrap.jsx";
+import AuthBootstrap from "./modules/identity/auth/components/AuthBootstrap.jsx";
 
 function App() {
   return (
-    <AuthenticationBootstrap>
+    <AuthBootstrap>
       <RouterProvider router={router} />
-    </AuthenticationBootstrap>
+    </AuthBootstrap>
   );
 }
 
