@@ -6,7 +6,11 @@ import "./header.scss";
 
 import Badge from "../../common/badge/Badge.jsx";
 
-import { logoutUser } from "../../../modules/identity/auth/store/auth.thunks.js";
+import {
+  logoutUser,
+  logoutAllSessions,
+} from "../../../modules/identity/auth/store/auth.thunks.js";
+
 import { selectCurrentUser } from "../../../modules/identity/auth/store/auth.selectors.js";
 
 function Header() {
@@ -67,7 +71,7 @@ function Header() {
   };
 
   // ---------------------------------------------------------------------------
-  // Logout
+  // Logout Current Session
   // ---------------------------------------------------------------------------
 
   const handleLogout = async () => {
@@ -81,6 +85,32 @@ function Header() {
       });
     } catch (error) {
       console.error("Logout failed:", error);
+    }
+  };
+
+  // ---------------------------------------------------------------------------
+  // Logout All Sessions
+  // ---------------------------------------------------------------------------
+
+  const handleLogoutAll = async () => {
+    setIsAccountMenuOpen(false);
+
+    const confirmed = window.confirm(
+      "Are you sure you want to logout from all devices and browsers? You will be logged out from this device too.",
+    );
+
+    if (!confirmed) {
+      return;
+    }
+
+    try {
+      await dispatch(logoutAllSessions()).unwrap();
+
+      navigate("/login", {
+        replace: true,
+      });
+    } catch (error) {
+      console.error("Logout all sessions failed:", error);
     }
   };
 
@@ -166,6 +196,16 @@ function Header() {
               >
                 <span className="app-header__menu-icon">↪</span>
                 <span>Logout</span>
+              </button>
+
+              <button
+                type="button"
+                className="app-header__menu-item app-header__menu-item--danger"
+                onClick={handleLogoutAll}
+                role="menuitem"
+              >
+                <span className="app-header__menu-icon">⎋</span>
+                <span>Logout All Devices</span>
               </button>
             </div>
           )}
