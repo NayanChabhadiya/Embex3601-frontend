@@ -13,7 +13,7 @@ import ProtectedRoutes from "./ProtectedRoutes.jsx";
 import PlatformAdminRoute from "./PlatformAdminRoute.jsx";
 import Dashboard from "../dashboard/customer/Dashboard.jsx";
 import ProfilePage from "../modules/profile/ProfilePage.jsx";
-
+import PlatformAdminProfilePage from "../modules/platform-admin/pages/PlatformAdminProfilePage.jsx";
 
 const router = createBrowserRouter([
   // PUBLIC ROUTES
@@ -63,7 +63,12 @@ const router = createBrowserRouter([
         children: [
           {
             element: <AppLayout />,
-            children: [],
+            children: [
+              {
+                path: "/platform-admin",
+                element: <PlatformAdminProfilePage />,
+              },
+            ],
           },
         ],
       },

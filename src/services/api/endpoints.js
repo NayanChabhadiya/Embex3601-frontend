@@ -13,6 +13,14 @@ const API_ENDPOINTS = Object.freeze({
     LOGOUT_ALL: "/auth/logout-all",
     ME: "/auth/me",
   }),
+
+  // ---------------------------------------------------------------------------
+  // Platform Admin Module
+  // ---------------------------------------------------------------------------
+
+  PLATFORM_ADMIN: Object.freeze({
+    PROFILE: "/platform-admin/me",
+  }),
 });
 
 export default API_ENDPOINTS;

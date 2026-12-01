@@ -69,7 +69,12 @@ const profileSlice = createSlice({
         state.loading = false;
         state.error = null;
 
-        state.profile = action.payload?.data || action.payload || null;
+        state.profile =
+          action.payload?.data?.user ||
+          action.payload?.user ||
+          action.payload?.data ||
+          action.payload ||
+          null;
       })
 
       .addCase(getProfile.rejected, (state, action) => {
