@@ -12,6 +12,15 @@ function SidebarIcon({ name, size = 18 }) {
   };
 
   switch (name) {
+    case "features":
+      return (
+        <svg {...commonProps}>
+          <path d="m12 3 9 5-9 5-9-5 9-5Z" />
+          <path d="m3 12 9 5 9-5" />
+          <path d="m3 16 9 5 9-5" />
+        </svg>
+      );
+      
     case "dashboard":
       return (
         <svg {...commonProps}>

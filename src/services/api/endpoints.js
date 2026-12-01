@@ -21,6 +21,18 @@ const API_ENDPOINTS = Object.freeze({
   PLATFORM_ADMIN: Object.freeze({
     PROFILE: "/platform-admin/me",
   }),
+
+  // ---------------------------------------------------------------------------
+  // Feature Module
+  // ---------------------------------------------------------------------------
+
+  FEATURE: Object.freeze({
+    BASE: "/features",
+    LIST: "/features",
+    CREATE: "/features",
+    BY_ID: (featureId) => `/features/${encodeURIComponent(featureId)}`,
+    BY_KEY: (key) => `/features/key/${encodeURIComponent(key)}`,
+  }),
 });
 
 export default API_ENDPOINTS;

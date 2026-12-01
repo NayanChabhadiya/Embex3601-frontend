@@ -159,6 +159,21 @@ F:\EMBEX INTERNATIONAL PVT LTD\WEBSITE\EMBEX3601\EMBEX3601-FRONTEND\SRC
 |           index.js
 |           
 +---modules
+|   +---feature
+|   |   +---pages
+|   |   |       FeaturePage.jsx
+|   |   |       
+|   |   +---services
+|   |   |       feature.service.js
+|   |   |       
+|   |   +---store
+|   |   |       feature.selectors.js
+|   |   |       feature.slice.js
+|   |   |       feature.thunks.js
+|   |   |       
+|   |   \---styles
+|   |           feature.scss
+|   |           
 |   +---identity
 |   |   \---auth
 |   |       +---components
@@ -192,6 +207,18 @@ F:\EMBEX INTERNATIONAL PVT LTD\WEBSITE\EMBEX3601\EMBEX3601-FRONTEND\SRC
 |   |       \---validations
 |   |               auth.validation.js
 |   |               
+|   +---platform-admin
+|   |   +---pages
+|   |   |       PlatformAdminProfilePage.jsx
+|   |   |       
+|   |   +---services
+|   |   |       platform-admin.service.js
+|   |   |       
+|   |   \---store
+|   |           platform-admin.selectors.js
+|   |           platform-admin.slice.js
+|   |           platform-admin.thunks.js
+|   |           
 |   +---profile
 |   |   |   profile.scss
 |   |   |   ProfilePage.jsx

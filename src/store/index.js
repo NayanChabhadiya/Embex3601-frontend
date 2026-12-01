@@ -3,6 +3,7 @@ import { configureStore } from "@reduxjs/toolkit";
 import authReducer from "../modules/identity/auth/store/auth.slice.js";
 import platformAdminReducer from "../modules/platform-admin/store/platform-admin.slice.js";
 import profileReducer from "../modules/profile/store/profile.slice.js";
+import featureReducer from "../modules/feature/store/feature.slice.js";
 
 import { configureAuthRuntime } from "../services/api/auth-runtime.js";
 
@@ -11,6 +12,7 @@ const store = configureStore({
     auth: authReducer,
     platformAdmin: platformAdminReducer,
     profile: profileReducer,
+    feature: featureReducer,
   },
 
   middleware: (getDefaultMiddleware) =>

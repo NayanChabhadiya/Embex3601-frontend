@@ -21,6 +21,14 @@ export const SIDEBAR_MENU = [
         icon: "customers",
         access: "platform-admin",
       },
+      {
+        key: "features",
+        type: "item",
+        label: "Features",
+        path: "/features",
+        icon: "features",
+        access: "platform-admin",
+      },
     ],
   },
 
