@@ -1,11 +1,11 @@
 import { configureStore } from "@reduxjs/toolkit";
 
 import authReducer from "../modules/identity/auth/store/auth.slice.js";
+import { configureAuthRuntime } from "../services/api/auth-runtime.js";
 import platformAdminReducer from "../modules/platform-admin/store/platform-admin.slice.js";
 import profileReducer from "../modules/profile/store/profile.slice.js";
 import featureReducer from "../modules/feature/store/feature.slice.js";
-
-import { configureAuthRuntime } from "../services/api/auth-runtime.js";
+import subscriptionPlanReducer from "../modules/subscription-plan/store/subscription-plan.slice.js";
 
 const store = configureStore({
   reducer: {
@@ -13,6 +13,7 @@ const store = configureStore({
     platformAdmin: platformAdminReducer,
     profile: profileReducer,
     feature: featureReducer,
+    subscriptionPlan: subscriptionPlanReducer,
   },
 
   middleware: (getDefaultMiddleware) =>

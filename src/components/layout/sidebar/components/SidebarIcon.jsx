@@ -20,7 +20,17 @@ function SidebarIcon({ name, size = 18 }) {
           <path d="m3 16 9 5 9-5" />
         </svg>
       );
-      
+
+    case "subscription-plans":
+      return (
+        <svg {...commonProps}>
+          <rect x="3" y="5" width="18" height="14" rx="2" />
+          <path d="M3 10h18" />
+          <path d="M7 15h4" />
+          <path d="M16 14h2" />
+        </svg>
+      );
+
     case "dashboard":
       return (
         <svg {...commonProps}>

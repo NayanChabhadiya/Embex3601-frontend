@@ -33,6 +33,21 @@ const API_ENDPOINTS = Object.freeze({
     BY_ID: (featureId) => `/features/${encodeURIComponent(featureId)}`,
     BY_KEY: (key) => `/features/key/${encodeURIComponent(key)}`,
   }),
+
+  // ---------------------------------------------------------------------------
+  // Subscription Plan Module
+  // ---------------------------------------------------------------------------
+
+  SUBSCRIPTION_PLAN: Object.freeze({
+    BASE: "/subscription-plans",
+    LIST: "/subscription-plans",
+    CREATE: "/subscription-plans",
+    BY_ID: (planId) => `/subscription-plans/${encodeURIComponent(planId)}`,
+    ACTIVATE: (planId) =>
+      `/subscription-plans/${encodeURIComponent(planId)}/activate`,
+    DEACTIVATE: (planId) =>
+      `/subscription-plans/${encodeURIComponent(planId)}/deactivate`,
+  }),
 });
 
 export default API_ENDPOINTS;

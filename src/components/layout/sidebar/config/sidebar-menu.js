@@ -29,6 +29,14 @@ export const SIDEBAR_MENU = [
         icon: "features",
         access: "platform-admin",
       },
+      {
+        key: "subscription-plans",
+        type: "item",
+        label: "Subscription Plans",
+        path: "/subscription-plans",
+        icon: "subscription-plans",
+        access: "platform-admin",
+      },
     ],
   },
 

@@ -15,6 +15,7 @@ import Dashboard from "../dashboard/customer/Dashboard.jsx";
 import ProfilePage from "../modules/profile/ProfilePage.jsx";
 import PlatformAdminProfilePage from "../modules/platform-admin/pages/PlatformAdminProfilePage.jsx";
 import FeaturePage from "../modules/feature/pages/FeaturePage.jsx";
+import SubscriptionPlanPage from "../modules/subscription-plan/pages/SubscriptionPlanPage.jsx";
 
 const router = createBrowserRouter([
   // PUBLIC ROUTES
@@ -72,6 +73,10 @@ const router = createBrowserRouter([
               {
                 path: "/features",
                 element: <FeaturePage />,
+              },
+              {
+                path: "/subscription-plans",
+                element: <SubscriptionPlanPage />,
               },
             ],
           },
