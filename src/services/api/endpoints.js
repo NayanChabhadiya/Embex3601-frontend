@@ -83,6 +83,15 @@ const API_ENDPOINTS = Object.freeze({
     SUSPEND: (subscriptionId) =>
       `/customer-subscriptions/${encodeURIComponent(subscriptionId)}/suspend`,
   }),
+
+  // ---------------------------------------------------------------------------
+  // Subscription Entitlement Module
+  // ---------------------------------------------------------------------------
+
+  SUBSCRIPTION_ENTITLEMENT: Object.freeze({
+    BASE: "/subscription-entitlements",
+    CURRENT: "/subscription-entitlements",
+  }),
 });
 
 export default API_ENDPOINTS;
