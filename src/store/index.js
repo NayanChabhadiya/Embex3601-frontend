@@ -6,6 +6,7 @@ import platformAdminReducer from "../modules/platform-admin/store/platform-admin
 import profileReducer from "../modules/profile/store/profile.slice.js";
 import featureReducer from "../modules/feature/store/feature.slice.js";
 import subscriptionPlanReducer from "../modules/subscription-plan/store/subscription-plan.slice.js";
+import planFeatureReducer from "../modules/plan-feature/store/plan-feature.slice.js";
 
 const store = configureStore({
   reducer: {
@@ -14,6 +15,7 @@ const store = configureStore({
     profile: profileReducer,
     feature: featureReducer,
     subscriptionPlan: subscriptionPlanReducer,
+    planFeature: planFeatureReducer,
   },
 
   middleware: (getDefaultMiddleware) =>

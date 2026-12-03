@@ -48,6 +48,22 @@ const API_ENDPOINTS = Object.freeze({
     DEACTIVATE: (planId) =>
       `/subscription-plans/${encodeURIComponent(planId)}/deactivate`,
   }),
+
+  // ---------------------------------------------------------------------------
+  // Plan Feature Module
+  // ---------------------------------------------------------------------------
+
+  PLAN_FEATURE: Object.freeze({
+    BASE: "/plan-features",
+    LIST: "/plan-features",
+    CREATE: "/plan-features",
+    BY_ID: (planFeatureId) =>
+      `/plan-features/${encodeURIComponent(planFeatureId)}`,
+    ENABLE: (planFeatureId) =>
+      `/plan-features/${encodeURIComponent(planFeatureId)}/enable`,
+    DISABLE: (planFeatureId) =>
+      `/plan-features/${encodeURIComponent(planFeatureId)}/disable`,
+  }),
 });
 
 export default API_ENDPOINTS;

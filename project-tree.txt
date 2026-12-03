@@ -207,6 +207,21 @@ F:\EMBEX INTERNATIONAL PVT LTD\WEBSITE\EMBEX3601\EMBEX3601-FRONTEND\SRC
 |   |       \---validations
 |   |               auth.validation.js
 |   |               
+|   +---plan-feature
+|   |   +---pages
+|   |   |       PlanFeaturePage.jsx
+|   |   |       
+|   |   +---services
+|   |   |       plan-feature.service.js
+|   |   |       
+|   |   +---store
+|   |   |       plan-feature.selectors.js
+|   |   |       plan-feature.slice.js
+|   |   |       plan-feature.thunks.js
+|   |   |       
+|   |   \---styles
+|   |           plan-feature.scss
+|   |           
 |   +---platform-admin
 |   |   +---pages
 |   |   |       PlatformAdminProfilePage.jsx
@@ -231,12 +246,27 @@ F:\EMBEX INTERNATIONAL PVT LTD\WEBSITE\EMBEX3601\EMBEX3601-FRONTEND\SRC
 |   |           profile.slice.js
 |   |           profile.thunks.js
 |   |           
-|   \---public
-|       \---pages
-|           \---not-found
-|                   index.js
-|                   NotFound.jsx
-|                   
+|   +---public
+|   |   \---pages
+|   |       \---not-found
+|   |               index.js
+|   |               NotFound.jsx
+|   |               
+|   \---subscription-plan
+|       +---pages
+|       |       SubscriptionPlanPage.jsx
+|       |       
+|       +---services
+|       |       subscription-plan.service.js
+|       |       
+|       +---store
+|       |       subscription-plan.selectors.js
+|       |       subscription-plan.slice.js
+|       |       subscription-plan.thunks.js
+|       |       
+|       \---styles
+|               subscription-plan.scss
+|               
 +---router
 |       index.jsx
 |       PlatformAdminRoute.jsx
