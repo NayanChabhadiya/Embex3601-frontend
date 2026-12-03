@@ -72,3 +72,27 @@ export const selectSubscriptionPlanActivateError = (state) =>
 
 export const selectSubscriptionPlanDeactivateError = (state) =>
   selectSubscriptionPlanState(state)?.error?.deactivate ?? null;
+
+// -----------------------------------------------------------------------------
+// Customer Available Subscription Plans
+// -----------------------------------------------------------------------------
+
+export const selectAvailableSubscriptionPlans = (state) =>
+  selectSubscriptionPlanState(state)?.availableSubscriptionPlans ?? [];
+
+export const selectAvailablePlansPagination = (state) =>
+  selectSubscriptionPlanState(state)?.availablePlansPagination ?? null;
+
+// -----------------------------------------------------------------------------
+// Customer Available Plans Loading
+// -----------------------------------------------------------------------------
+
+export const selectAvailablePlansLoading = (state) =>
+  selectSubscriptionPlanState(state)?.loading?.availablePlans ?? false;
+
+// -----------------------------------------------------------------------------
+// Customer Available Plans Error
+// -----------------------------------------------------------------------------
+
+export const selectAvailablePlansError = (state) =>
+  selectSubscriptionPlanState(state)?.error?.availablePlans ?? null;

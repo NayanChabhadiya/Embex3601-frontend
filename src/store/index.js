@@ -7,6 +7,7 @@ import profileReducer from "../modules/profile/store/profile.slice.js";
 import featureReducer from "../modules/feature/store/feature.slice.js";
 import subscriptionPlanReducer from "../modules/subscription-plan/store/subscription-plan.slice.js";
 import planFeatureReducer from "../modules/plan-feature/store/plan-feature.slice.js";
+import customerSubscriptionReducer from "../modules/customer-subscription/store/customer-subscription.slice.js";
 
 const store = configureStore({
   reducer: {
@@ -16,6 +17,7 @@ const store = configureStore({
     feature: featureReducer,
     subscriptionPlan: subscriptionPlanReducer,
     planFeature: planFeatureReducer,
+    customerSubscription: customerSubscriptionReducer,
   },
 
   middleware: (getDefaultMiddleware) =>

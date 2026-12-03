@@ -159,6 +159,21 @@ F:\EMBEX INTERNATIONAL PVT LTD\WEBSITE\EMBEX3601\EMBEX3601-FRONTEND\SRC
 |           index.js
 |           
 +---modules
+|   +---customer-subscription
+|   |   +---pages
+|   |   |       CustomerSubscriptionPage.jsx
+|   |   |       
+|   |   +---services
+|   |   |       customer-subscription.service.js
+|   |   |       
+|   |   +---store
+|   |   |       customer-subscription.selectors.js
+|   |   |       customer-subscription.slice.js
+|   |   |       customer-subscription.thunks.js
+|   |   |       
+|   |   \---styles
+|   |           customer-subscription.scss
+|   |           
 |   +---feature
 |   |   +---pages
 |   |   |       FeaturePage.jsx

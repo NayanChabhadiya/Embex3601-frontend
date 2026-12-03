@@ -37,6 +37,24 @@ export const fetchSubscriptionPlans = createAsyncThunk(
   },
 );
 
+// Get Available Subscription Plans (Customer)
+export const fetchAvailableSubscriptionPlans = createAsyncThunk(
+  "subscriptionPlan/fetchAvailableSubscriptionPlans",
+  async (params = {}, { rejectWithValue }) => {
+    try {
+      return await subscriptionPlanService.getAvailableSubscriptionPlans(
+        params,
+      );
+    } catch (error) {
+      return rejectWithValue(
+        error.response?.data || {
+          message: "Failed to fetch available subscription plans.",
+        },
+      );
+    }
+  },
+);
+
 // Get Subscription Plan By ID
 export const getSubscriptionPlanById = createAsyncThunk(
   "subscriptionPlan/getSubscriptionPlanById",

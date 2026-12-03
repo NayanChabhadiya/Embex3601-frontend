@@ -25,6 +25,18 @@ const subscriptionPlanService = Object.freeze({
     return response.data;
   },
 
+  // Get Available Subscription Plans (Customer)
+  getAvailableSubscriptionPlans: async (params = {}) => {
+    const response = await apiClient.get(
+      API_ENDPOINTS.SUBSCRIPTION_PLAN.AVAILABLE,
+      {
+        params,
+      },
+    );
+
+    return response.data;
+  },
+
   // Get Subscription Plan By ID
   getSubscriptionPlanById: async (planId) => {
     const response = await apiClient.get(

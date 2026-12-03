@@ -3,6 +3,7 @@ import { createSlice } from "@reduxjs/toolkit";
 import {
   createSubscriptionPlan,
   fetchSubscriptionPlans,
+  fetchAvailableSubscriptionPlans,
   getSubscriptionPlanById,
   updateSubscriptionPlan,
   deleteSubscriptionPlan,
@@ -18,6 +19,18 @@ const initialState = {
   subscriptionPlans: [],
   selectedSubscriptionPlan: null,
 
+  // Customer Available Plans
+  availableSubscriptionPlans: [],
+
+  availablePlansPagination: {
+    page: 1,
+    limit: 10,
+    total: 0,
+    totalPages: 0,
+    hasNextPage: false,
+    hasPreviousPage: false,
+  },
+
   pagination: {
     page: 1,
     limit: 10,
@@ -29,6 +42,7 @@ const initialState = {
 
   loading: {
     list: false,
+    availablePlans: false,
     create: false,
     details: false,
     update: false,
@@ -39,6 +53,7 @@ const initialState = {
 
   error: {
     list: null,
+    availablePlans: null,
     create: null,
     details: null,
     update: null,
@@ -164,6 +179,30 @@ const subscriptionPlanSlice = createSlice({
       .addCase(fetchSubscriptionPlans.rejected, (state, action) => {
         state.loading.list = false;
         state.error.list = getErrorMessage(action.payload);
+      })
+
+      // -----------------------------------------------------------------------
+      // Get Available Subscription Plans (Customer)
+      // -----------------------------------------------------------------------
+
+      .addCase(fetchAvailableSubscriptionPlans.pending, (state) => {
+        state.loading.availablePlans = true;
+        state.error.availablePlans = null;
+      })
+      .addCase(fetchAvailableSubscriptionPlans.fulfilled, (state, action) => {
+        state.loading.availablePlans = false;
+
+        state.availableSubscriptionPlans =
+          getResponseData(action.payload) || [];
+
+        state.availablePlansPagination = {
+          ...state.availablePlansPagination,
+          ...(action.payload?.meta || {}),
+        };
+      })
+      .addCase(fetchAvailableSubscriptionPlans.rejected, (state, action) => {
+        state.loading.availablePlans = false;
+        state.error.availablePlans = getErrorMessage(action.payload);
       })
 
       // -----------------------------------------------------------------------

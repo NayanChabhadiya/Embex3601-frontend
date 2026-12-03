@@ -11,12 +11,16 @@ import { NotFound } from "../modules/public/pages/not-found";
 import PublicRoutes from "./PublicRoutes.jsx";
 import ProtectedRoutes from "./ProtectedRoutes.jsx";
 import PlatformAdminRoute from "./PlatformAdminRoute.jsx";
+
 import Dashboard from "../dashboard/customer/Dashboard.jsx";
 import ProfilePage from "../modules/profile/ProfilePage.jsx";
 import PlatformAdminProfilePage from "../modules/platform-admin/pages/PlatformAdminProfilePage.jsx";
+
 import FeaturePage from "../modules/feature/pages/FeaturePage.jsx";
 import SubscriptionPlanPage from "../modules/subscription-plan/pages/SubscriptionPlanPage.jsx";
+import AvailableSubscriptionPlansPage from "../modules/subscription-plan/pages/AvailableSubscriptionPlansPage.jsx";
 import PlanFeaturePage from "../modules/plan-feature/pages/PlanFeaturePage.jsx";
+import CustomerSubscriptionPage from "../modules/customer-subscription/pages/CustomerSubscriptionPage.jsx";
 
 const router = createBrowserRouter([
   // PUBLIC ROUTES
@@ -50,12 +54,13 @@ const router = createBrowserRouter([
             path: "/",
             element: <Dashboard />,
           },
-          // -------------------------------------------------------------------
-          // Profile
-          // -------------------------------------------------------------------
           {
             path: "/profile",
             element: <ProfilePage />,
+          },
+          {
+            path: "/available-subscription-plans",
+            element: <AvailableSubscriptionPlansPage />,
           },
         ],
       },
@@ -82,6 +87,10 @@ const router = createBrowserRouter([
               {
                 path: "/plan-features",
                 element: <PlanFeaturePage />,
+              },
+              {
+                path: "/customer-subscriptions",
+                element: <CustomerSubscriptionPage />,
               },
             ],
           },

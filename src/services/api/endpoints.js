@@ -41,6 +41,7 @@ const API_ENDPOINTS = Object.freeze({
   SUBSCRIPTION_PLAN: Object.freeze({
     BASE: "/subscription-plans",
     LIST: "/subscription-plans",
+    AVAILABLE: "/subscription-plans/available",
     CREATE: "/subscription-plans",
     BY_ID: (planId) => `/subscription-plans/${encodeURIComponent(planId)}`,
     ACTIVATE: (planId) =>
@@ -63,6 +64,24 @@ const API_ENDPOINTS = Object.freeze({
       `/plan-features/${encodeURIComponent(planFeatureId)}/enable`,
     DISABLE: (planFeatureId) =>
       `/plan-features/${encodeURIComponent(planFeatureId)}/disable`,
+  }),
+
+  // ---------------------------------------------------------------------------
+  // Customer Subscription Module
+  // ---------------------------------------------------------------------------
+
+  CUSTOMER_SUBSCRIPTION: Object.freeze({
+    BASE: "/customer-subscriptions",
+    LIST: "/customer-subscriptions",
+    CREATE: "/customer-subscriptions",
+    BY_ID: (subscriptionId) =>
+      `/customer-subscriptions/${encodeURIComponent(subscriptionId)}`,
+    ACTIVATE: (subscriptionId) =>
+      `/customer-subscriptions/${encodeURIComponent(subscriptionId)}/activate`,
+    CANCEL: (subscriptionId) =>
+      `/customer-subscriptions/${encodeURIComponent(subscriptionId)}/cancel`,
+    SUSPEND: (subscriptionId) =>
+      `/customer-subscriptions/${encodeURIComponent(subscriptionId)}/suspend`,
   }),
 });
 
