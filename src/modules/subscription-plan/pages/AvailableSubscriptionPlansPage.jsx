@@ -3,14 +3,25 @@ import { useDispatch, useSelector } from "react-redux";
 
 import "../styles/available-subscription-plans.scss";
 
-import { fetchAvailableSubscriptionPlans } from "../store/subscription-plan.thunks";
+import PageContainer from "../../../components/layout/page/PageContainer.jsx";
+import PageHeader from "../../../components/layout/page/components/PageHeader.jsx";
 
+import Button from "../../../components/common/button/Button.jsx";
+import Modal from "../../../components/common/modal/Modal.jsx";
+import { useToast } from "../../../components/common/toast/ToastProvider.jsx";
+
+import { fetchAvailableSubscriptionPlans } from "../store/subscription-plan.thunks.js";
 import {
   selectAvailableSubscriptionPlans,
   selectAvailablePlansPagination,
   selectAvailablePlansLoading,
   selectAvailablePlansError,
-} from "../store/subscription-plan.selectors";
+} from "../store/subscription-plan.selectors.js";
+
+import {
+  createCustomerSubscription,
+  fetchCustomerSubscriptions,
+} from "../../customer-subscription/store/customer-subscription.thunks.js";
 
 const DEFAULT_LIMIT = 10;
 
@@ -56,6 +67,13 @@ const formatLimit = (value) => {
   return String(value);
 };
 
+const getErrorMessage = (error) =>
+  error?.message ||
+  error?.error?.message ||
+  error?.data?.message ||
+  (typeof error === "string" ? error : "") ||
+  "Something went wrong. Please try again.";
+
 const PLAN_LIMITS = [
   { key: "users", label: "Users" },
   { key: "workspaces", label: "Workspaces" },
@@ -69,13 +87,19 @@ const PLAN_LIMITS = [
 
 const AvailableSubscriptionPlansPage = () => {
   const dispatch = useDispatch();
+  const { showToast } = useToast();
 
   const plans = useSelector(selectAvailableSubscriptionPlans);
   const pagination = useSelector(selectAvailablePlansPagination);
   const loading = useSelector(selectAvailablePlansLoading);
   const error = useSelector(selectAvailablePlansError);
 
+  const requestLoading = useSelector(
+    (state) => state.customerSubscription?.loading?.create ?? false,
+  );
+
   const [page, setPage] = useState(1);
+  const [selectedPlan, setSelectedPlan] = useState(null);
 
   const limit = pagination?.limit || DEFAULT_LIMIT;
 
@@ -104,7 +128,7 @@ const AvailableSubscriptionPlansPage = () => {
     }
   };
 
-  const getErrorMessage = () => {
+  const getPlansErrorMessage = () => {
     if (typeof error === "string") return error;
 
     return (
@@ -114,164 +138,319 @@ const AvailableSubscriptionPlansPage = () => {
     );
   };
 
+  const openRequestModal = (plan) => {
+    const planId = plan?.id ?? plan?._id;
+
+    if (!planId) {
+      showToast({
+        type: "error",
+        message: "This subscription plan has an invalid ID.",
+      });
+      return;
+    }
+
+    setSelectedPlan(plan);
+  };
+
+  const closeRequestModal = () => {
+    if (requestLoading) return;
+
+    setSelectedPlan(null);
+  };
+
+  const handleRequestSubscription = async () => {
+    const subscriptionPlanId = selectedPlan?.id ?? selectedPlan?._id;
+
+    if (!subscriptionPlanId || requestLoading) return;
+
+    try {
+      await dispatch(
+        createCustomerSubscription({
+          subscriptionPlanId: String(subscriptionPlanId),
+        }),
+      ).unwrap();
+
+      setSelectedPlan(null);
+
+      showToast({
+        type: "success",
+        message:
+          "Your subscription request has been submitted successfully. It is pending admin approval.",
+      });
+
+      // Refresh the customer's subscription records.
+      // A refresh failure must not turn a successful request into a failed one.
+      try {
+        await dispatch(
+          fetchCustomerSubscriptions({
+            page: 1,
+            limit: DEFAULT_LIMIT,
+            sortBy: "createdAt",
+            sortOrder: "desc",
+          }),
+        ).unwrap();
+      } catch {
+        // My Subscriptions page fetches its records again when opened.
+      }
+    } catch (requestError) {
+      showToast({
+        type: "error",
+        message: getErrorMessage(requestError),
+      });
+    }
+  };
+
   return (
-    <main className="available-subscription-plans-page">
-      <div className="available-subscription-plans-page__header">
-        <h1>Subscription Plans</h1>
+    <PageContainer>
+      <main className="available-subscription-plans-page">
+        <PageHeader
+          title="Subscription Plans"
+          description="Explore our available subscription plans and choose the plan that best matches your business requirements."
+        />
 
-        <p className="available-subscription-plans-page__intro">
-          Explore our available subscription plans and choose the plan that best
-          matches your business requirements.
-        </p>
-      </div>
-
-      {error && (
-        <div className="available-subscription-plans-page__error" role="alert">
-          <p>{getErrorMessage()}</p>
-
-          <button type="button" onClick={loadPlans} disabled={loading}>
-            Retry
-          </button>
-        </div>
-      )}
-
-      {loading && plans.length === 0 ? (
-        <div
-          className="available-subscription-plans-page__loading"
-          role="status"
-          aria-live="polite"
-        >
-          Loading subscription plans...
-        </div>
-      ) : plans.length === 0 && !error ? (
-        <div className="available-subscription-plans-page__empty">
-          <p>No active subscription plans are available currently.</p>
-        </div>
-      ) : (
-        <>
-          <section
-            className="available-subscription-plans-page__grid"
-            aria-label="Available subscription plans"
+        {error && (
+          <div
+            className="available-subscription-plans-page__error"
+            role="alert"
           >
-            {plans.map((plan) => {
-              const planId = plan.id || plan._id || plan.code;
+            <p>{getPlansErrorMessage()}</p>
 
-              return (
-                <article
-                  key={planId}
-                  className={[
-                    "available-subscription-plans-page__card",
-                    plan.isPopular
-                      ? "available-subscription-plans-page__card--popular"
-                      : "",
-                  ]
-                    .filter(Boolean)
-                    .join(" ")}
-                >
-                  <div className="available-subscription-plans-page__card-header">
-                    <div>
-                      <h3>{plan.name}</h3>
-                      <p>{plan.code}</p>
-                    </div>
+            <Button
+              type="button"
+              variant="secondary"
+              onClick={loadPlans}
+              disabled={loading}
+            >
+              Retry
+            </Button>
+          </div>
+        )}
 
-                    <div className="available-subscription-plans-page__benefits">
-                      <span className="available-subscription-plans-page__benefit">
-                        {plan.type || "PLAN"}
-                      </span>
+        {loading && plans.length === 0 ? (
+          <div
+            className="available-subscription-plans-page__loading"
+            role="status"
+            aria-live="polite"
+          >
+            Loading subscription plans...
+          </div>
+        ) : plans.length === 0 && !error ? (
+          <div className="available-subscription-plans-page__empty">
+            <p>No active subscription plans are available currently.</p>
+          </div>
+        ) : (
+          <>
+            <section
+              className="available-subscription-plans-page__grid"
+              aria-label="Available subscription plans"
+            >
+              {plans.map((plan) => {
+                const planId = plan.id ?? plan._id ?? plan.code;
 
-                      {plan.isPopular && (
+                return (
+                  <article
+                    key={planId}
+                    className={[
+                      "available-subscription-plans-page__card",
+                      plan.isPopular
+                        ? "available-subscription-plans-page__card--popular"
+                        : "",
+                    ]
+                      .filter(Boolean)
+                      .join(" ")}
+                  >
+                    <div className="available-subscription-plans-page__card-header">
+                      <div>
+                        <h3>{plan.name}</h3>
+                        <p>{plan.code}</p>
+                      </div>
+
+                      <div className="available-subscription-plans-page__benefits">
                         <span className="available-subscription-plans-page__benefit">
-                          Popular
+                          {plan.type || "PLAN"}
                         </span>
-                      )}
-                    </div>
-                  </div>
 
-                  {plan.description && (
-                    <p className="available-subscription-plans-page__description">
-                      {plan.description}
-                    </p>
-                  )}
-
-                  <div>
-                    <div className="available-subscription-plans-page__price">
-                      <strong>
-                        {formatCurrency(plan.price, plan.currency)}
-                      </strong>
+                        {plan.isPopular && (
+                          <span className="available-subscription-plans-page__benefit">
+                            Popular
+                          </span>
+                        )}
+                      </div>
                     </div>
 
-                    <div className="available-subscription-plans-page__billing">
-                      {formatBillingCycle(
-                        plan.billingCycle,
-                        plan.billingDuration,
-                        plan.billingDurationUnit,
-                      )}
+                    {plan.description && (
+                      <p className="available-subscription-plans-page__description">
+                        {plan.description}
+                      </p>
+                    )}
+
+                    <div>
+                      <div className="available-subscription-plans-page__price">
+                        <strong>
+                          {formatCurrency(plan.price, plan.currency)}
+                        </strong>
+                      </div>
+
+                      <div className="available-subscription-plans-page__billing">
+                        {formatBillingCycle(
+                          plan.billingCycle,
+                          plan.billingDuration,
+                          plan.billingDurationUnit,
+                        )}
+                      </div>
                     </div>
-                  </div>
 
-                  {Number(plan.trialDays) > 0 && (
-                    <div className="available-subscription-plans-page__benefits">
-                      <span className="available-subscription-plans-page__benefit">
-                        {plan.trialDays} Trial Days
-                      </span>
+                    {Number(plan.trialDays) > 0 && (
+                      <div className="available-subscription-plans-page__benefits">
+                        <span className="available-subscription-plans-page__benefit">
+                          {plan.trialDays} Trial Days
+                        </span>
+                      </div>
+                    )}
+
+                    {plan.limits && (
+                      <div className="available-subscription-plans-page__features">
+                        <h4>Plan Limits</h4>
+
+                        {PLAN_LIMITS.map(({ key, label }) => {
+                          if (
+                            plan.limits[key] === undefined ||
+                            plan.limits[key] === null
+                          ) {
+                            return null;
+                          }
+
+                          return (
+                            <div
+                              key={key}
+                              className="available-subscription-plans-page__feature"
+                            >
+                              <span>{label}</span>
+                              <strong>{formatLimit(plan.limits[key])}</strong>
+                            </div>
+                          );
+                        })}
+                      </div>
+                    )}
+
+                    <div className="available-subscription-plans-page__card-actions">
+                      <Button
+                        type="button"
+                        disabled={requestLoading || !(plan.id ?? plan._id)}
+                        onClick={() => openRequestModal(plan)}
+                      >
+                        Request This Plan
+                      </Button>
                     </div>
-                  )}
+                  </article>
+                );
+              })}
+            </section>
 
-                  {plan.limits && (
-                    <div className="available-subscription-plans-page__features">
-                      <h4>Plan Limits</h4>
+            {pagination?.totalPages > 1 && (
+              <div className="available-subscription-plans-page__pagination">
+                <Button
+                  type="button"
+                  variant="secondary"
+                  onClick={handlePreviousPage}
+                  disabled={!pagination.hasPreviousPage || loading}
+                >
+                  Previous
+                </Button>
 
-                      {PLAN_LIMITS.map(({ key, label }) => {
-                        if (
-                          plan.limits[key] === undefined ||
-                          plan.limits[key] === null
-                        ) {
-                          return null;
-                        }
+                <span className="available-subscription-plans-page__pagination-info">
+                  Page {pagination.page || page} of {pagination.totalPages}
+                </span>
 
-                        return (
-                          <div
-                            key={key}
-                            className="available-subscription-plans-page__feature"
-                          >
-                            <span>{label}</span>
-                            <strong>{formatLimit(plan.limits[key])}</strong>
-                          </div>
-                        );
-                      })}
-                    </div>
-                  )}
-                </article>
-              );
-            })}
-          </section>
+                <Button
+                  type="button"
+                  variant="secondary"
+                  onClick={handleNextPage}
+                  disabled={!pagination.hasNextPage || loading}
+                >
+                  Next
+                </Button>
+              </div>
+            )}
+          </>
+        )}
 
-          {pagination?.totalPages > 1 && (
-            <div className="available-subscription-plans-page__pagination">
-              <button
-                type="button"
-                onClick={handlePreviousPage}
-                disabled={!pagination.hasPreviousPage || loading}
-              >
-                Previous
-              </button>
+        {/* Request Confirmation Modal */}
 
-              <span className="available-subscription-plans-page__pagination-info">
-                Page {pagination.page || page} of {pagination.totalPages}
-              </span>
+        <Modal
+          isOpen={Boolean(selectedPlan)}
+          onClose={closeRequestModal}
+          title="Confirm Subscription Request"
+          size="small"
+          closeOnOverlayClick={false}
+        >
+          {selectedPlan && (
+            <div className="available-subscription-plans-page__request-confirm">
+              <p>
+                You are about to submit a subscription request for the following
+                plan:
+              </p>
 
-              <button
-                type="button"
-                onClick={handleNextPage}
-                disabled={!pagination.hasNextPage || loading}
-              >
-                Next
-              </button>
+              <div className="available-subscription-plans-page__request-details">
+                <div>
+                  <span>Plan</span>
+                  <strong>{selectedPlan.name}</strong>
+                </div>
+
+                <div>
+                  <span>Plan Code</span>
+                  <strong>{selectedPlan.code || "—"}</strong>
+                </div>
+
+                <div>
+                  <span>Price</span>
+                  <strong>
+                    {formatCurrency(selectedPlan.price, selectedPlan.currency)}
+                  </strong>
+                </div>
+
+                <div>
+                  <span>Billing Cycle</span>
+                  <strong>
+                    {formatBillingCycle(
+                      selectedPlan.billingCycle,
+                      selectedPlan.billingDuration,
+                      selectedPlan.billingDurationUnit,
+                    )}
+                  </strong>
+                </div>
+              </div>
+
+              <p>
+                After submission, your request will remain pending until the
+                Platform Admin reviews and activates it.
+              </p>
             </div>
           )}
-        </>
-      )}
-    </main>
+
+          <div className="available-subscription-plans-page__modal-actions">
+            <Button
+              type="button"
+              variant="secondary"
+              onClick={closeRequestModal}
+              disabled={requestLoading}
+            >
+              Cancel
+            </Button>
+
+            <Button
+              type="button"
+              loading={requestLoading}
+              loadingText="Submitting..."
+              onClick={handleRequestSubscription}
+              disabled={!selectedPlan}
+            >
+              Confirm Request
+            </Button>
+          </div>
+        </Modal>
+      </main>
+    </PageContainer>
   );
 };
 

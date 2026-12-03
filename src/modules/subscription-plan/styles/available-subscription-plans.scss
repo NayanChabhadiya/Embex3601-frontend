@@ -125,6 +125,66 @@
     font-size: 11px;
   }
 
+  &__card-actions {
+    display: flex;
+    width: 100%;
+    margin-top: auto;
+    padding-top: 4px;
+
+    > * {
+      width: 100%;
+    }
+  }
+
+  &__request-confirm {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+
+    p {
+      margin: 0;
+      color: var(--color-text-secondary, #6b7280);
+      font-size: 14px;
+      line-height: 1.6;
+    }
+  }
+
+  &__request-details {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 16px;
+    border: 1px solid var(--color-border, #e5e7eb);
+    border-radius: 8px;
+    background: var(--color-background-secondary, #f9fafb);
+
+    > div {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      font-size: 13px;
+    }
+
+    span {
+      color: var(--color-text-secondary, #6b7280);
+    }
+
+    strong {
+      color: var(--color-text-primary, #111827);
+      text-align: right;
+      overflow-wrap: anywhere;
+    }
+  }
+
+  &__modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 20px;
+  }
+
   &__error,
   &__empty {
     padding: 24px;
@@ -181,6 +241,14 @@
     &__pagination {
       justify-content: center;
       flex-wrap: wrap;
+    }
+
+    &__modal-actions {
+      flex-direction: column-reverse;
+
+      > * {
+        width: 100%;
+      }
     }
   }
 }

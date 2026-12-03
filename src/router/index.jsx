@@ -11,6 +11,7 @@ import { NotFound } from "../modules/public/pages/not-found";
 import PublicRoutes from "./PublicRoutes.jsx";
 import ProtectedRoutes from "./ProtectedRoutes.jsx";
 import PlatformAdminRoute from "./PlatformAdminRoute.jsx";
+import CustomerRoute from "./CustomerRoute.jsx";
 
 import Dashboard from "../dashboard/customer/Dashboard.jsx";
 import ProfilePage from "../modules/profile/ProfilePage.jsx";
@@ -21,6 +22,7 @@ import SubscriptionPlanPage from "../modules/subscription-plan/pages/Subscriptio
 import AvailableSubscriptionPlansPage from "../modules/subscription-plan/pages/AvailableSubscriptionPlansPage.jsx";
 import PlanFeaturePage from "../modules/plan-feature/pages/PlanFeaturePage.jsx";
 import CustomerSubscriptionPage from "../modules/customer-subscription/pages/CustomerSubscriptionPage.jsx";
+import MySubscriptionsPage from "../modules/customer-subscription/pages/MySubscriptionsPage.jsx";
 
 const router = createBrowserRouter([
   // PUBLIC ROUTES
@@ -61,6 +63,22 @@ const router = createBrowserRouter([
           {
             path: "/available-subscription-plans",
             element: <AvailableSubscriptionPlansPage />,
+          },
+        ],
+      },
+
+      // Customer-only routes
+      {
+        element: <CustomerRoute />,
+        children: [
+          {
+            element: <AppLayout />,
+            children: [
+              {
+                path: "/my-subscriptions",
+                element: <MySubscriptionsPage />,
+              },
+            ],
           },
         ],
       },
