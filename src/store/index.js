@@ -9,6 +9,10 @@ import subscriptionPlanReducer from "../modules/subscription-plan/store/subscrip
 import planFeatureReducer from "../modules/plan-feature/store/plan-feature.slice.js";
 import customerSubscriptionReducer from "../modules/customer-subscription/store/customer-subscription.slice.js";
 import subscriptionEntitlementReducer from "../modules/subscription-entitlement/store/subscription-entitlement.slice.js";
+import accountReducer from "../modules/account/store/account.slice.js";
+import accountMembershipReducer from "../modules/account-membership/store/account-membership.slice.js";
+import roleReducer from "../modules/role/store/role.slice.js";
+import permissionReducer from "../modules/permission/store/permission.slice.js";
 
 const store = configureStore({
   reducer: {
@@ -20,6 +24,10 @@ const store = configureStore({
     planFeature: planFeatureReducer,
     customerSubscription: customerSubscriptionReducer,
     subscriptionEntitlement: subscriptionEntitlementReducer,
+    account: accountReducer,
+    accountMembership: accountMembershipReducer,
+    role: roleReducer,
+    permission: permissionReducer,
   },
 
   middleware: (getDefaultMiddleware) =>

@@ -6,7 +6,6 @@ const API_ENDPOINTS = Object.freeze({
   AUTH: Object.freeze({
     REGISTER: "/users/register",
     VERIFY_EMAIL: "/users/verify-email",
-
     LOGIN: "/auth/login",
     REFRESH: "/auth/refresh",
     LOGOUT: "/auth/logout",
@@ -91,6 +90,90 @@ const API_ENDPOINTS = Object.freeze({
   SUBSCRIPTION_ENTITLEMENT: Object.freeze({
     BASE: "/subscription-entitlements",
     CURRENT: "/subscription-entitlements",
+  }),
+
+  // ---------------------------------------------------------------------------
+  // Account Module
+  // ---------------------------------------------------------------------------
+
+  ACCOUNT: Object.freeze({
+    BASE: "/accounts",
+    LIST: "/accounts",
+    CREATE: "/accounts",
+    BY_ID: (accountId) => `/accounts/${encodeURIComponent(accountId)}`,
+  }),
+
+  // ---------------------------------------------------------------------------
+  // Role Module
+  // ---------------------------------------------------------------------------
+
+  ROLE: Object.freeze({
+    BASE: (accountId) => `/accounts/${encodeURIComponent(accountId)}/roles`,
+
+    LIST: (accountId) => `/accounts/${encodeURIComponent(accountId)}/roles`,
+
+    CREATE: (accountId) => `/accounts/${encodeURIComponent(accountId)}/roles`,
+
+    BY_ID: (accountId, roleId) =>
+      `/accounts/${encodeURIComponent(accountId)}/roles/${encodeURIComponent(roleId)}`,
+
+    BY_CODE: (accountId, code) =>
+      `/accounts/${encodeURIComponent(accountId)}/roles/code/${encodeURIComponent(code)}`,
+
+    UPDATE: (accountId, roleId) =>
+      `/accounts/${encodeURIComponent(accountId)}/roles/${encodeURIComponent(roleId)}`,
+
+    DELETE: (accountId, roleId) =>
+      `/accounts/${encodeURIComponent(accountId)}/roles/${encodeURIComponent(roleId)}`,
+  }),
+
+  // ---------------------------------------------------------------------------
+  // Account Membership Module
+  // ---------------------------------------------------------------------------
+
+  ACCOUNT_MEMBERSHIP: Object.freeze({
+    BASE: (accountId) =>
+      `/accounts/${encodeURIComponent(accountId)}/memberships`,
+
+    LIST: (accountId) =>
+      `/accounts/${encodeURIComponent(accountId)}/memberships`,
+
+    CREATE: (accountId) =>
+      `/accounts/${encodeURIComponent(accountId)}/memberships`,
+
+    BY_ID: (accountId, membershipId) =>
+      `/accounts/${encodeURIComponent(accountId)}/memberships/${encodeURIComponent(membershipId)}`,
+
+    UPDATE: (accountId, membershipId) =>
+      `/accounts/${encodeURIComponent(accountId)}/memberships/${encodeURIComponent(membershipId)}`,
+
+    REVOKE: (accountId, membershipId) =>
+      `/accounts/${encodeURIComponent(accountId)}/memberships/${encodeURIComponent(membershipId)}`,
+
+    SEARCH_USER: (accountId) =>
+      `/accounts/${encodeURIComponent(accountId)}/memberships/search-user`,
+  }),
+
+  // ---------------------------------------------------------------------------
+  // Permission Module
+  // ---------------------------------------------------------------------------
+
+  PERMISSION: Object.freeze({
+    BASE: "/permissions",
+
+    LIST: "/permissions",
+
+    CREATE: "/permissions",
+
+    BY_ID: (permissionId) => `/permissions/${encodeURIComponent(permissionId)}`,
+
+    BY_CODE: (code) => `/permissions/code/${encodeURIComponent(code)}`,
+
+    UPDATE: (permissionId) =>
+      `/permissions/${encodeURIComponent(permissionId)}`,
+
+    DELETE: (permissionId) =>
+      `/permissions/${encodeURIComponent(permissionId)}`,
   }),
 });
 

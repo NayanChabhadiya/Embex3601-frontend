@@ -159,6 +159,30 @@ F:\EMBEX INTERNATIONAL PVT LTD\WEBSITE\EMBEX3601\EMBEX3601-FRONTEND\SRC
 |           index.js
 |           
 +---modules
+|   +---account
+|   |   +---pages
+|   |   |       AccountPage.jsx
+|   |   |       
+|   |   +---services
+|   |   |       account.service.js
+|   |   |       
+|   |   +---store
+|   |   |       account.selectors.js
+|   |   |       account.slice.js
+|   |   |       account.thunks.js
+|   |   |       
+|   |   \---styles
+|   |           account.scss
+|   |           
+|   +---account-membership
+|   |   +---services
+|   |   |       account-membership.service.js
+|   |   |       
+|   |   \---store
+|   |           account-membership.selectors.js
+|   |           account-membership.slice.js
+|   |           account-membership.thunks.js
+|   |           
 |   +---customer-subscription
 |   |   +---pages
 |   |   |       CustomerSubscriptionPage.jsx
@@ -224,6 +248,21 @@ F:\EMBEX INTERNATIONAL PVT LTD\WEBSITE\EMBEX3601\EMBEX3601-FRONTEND\SRC
 |   |       \---validations
 |   |               auth.validation.js
 |   |               
+|   +---permission
+|   |   +---pages
+|   |   |       PermissionPage.jsx
+|   |   |       
+|   |   +---services
+|   |   |       permission.service.js
+|   |   |       
+|   |   +---store
+|   |   |       permission.selectors.js
+|   |   |       permission.slice.js
+|   |   |       permission.thunks.js
+|   |   |       
+|   |   \---styles
+|   |           permission.scss
+|   |           
 |   +---plan-feature
 |   |   +---pages
 |   |   |       PlanFeaturePage.jsx
@@ -269,6 +308,33 @@ F:\EMBEX INTERNATIONAL PVT LTD\WEBSITE\EMBEX3601\EMBEX3601-FRONTEND\SRC
 |   |               index.js
 |   |               NotFound.jsx
 |   |               
+|   +---role
+|   |   +---pages
+|   |   |       RolePage.jsx
+|   |   |       
+|   |   +---services
+|   |   |       role.service.js
+|   |   |       
+|   |   +---store
+|   |   |       role.selectors.js
+|   |   |       role.slice.js
+|   |   |       role.thunks.js
+|   |   |       
+|   |   \---styles
+|   |           role.scss
+|   |           
+|   +---subscription-entitlement
+|   |   +---services
+|   |   |       subscription-entitlement.service.js
+|   |   |       
+|   |   +---store
+|   |   |       subscription-entitlement.selectors.js
+|   |   |       subscription-entitlement.slice.js
+|   |   |       subscription-entitlement.thunks.js
+|   |   |       
+|   |   \---styles
+|   |           subscription-entitlement.scss
+|   |           
 |   \---subscription-plan
 |       +---pages
 |       |       AvailableSubscriptionPlansPage.jsx

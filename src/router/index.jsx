@@ -17,12 +17,16 @@ import Dashboard from "../dashboard/customer/Dashboard.jsx";
 import ProfilePage from "../modules/profile/ProfilePage.jsx";
 import PlatformAdminProfilePage from "../modules/platform-admin/pages/PlatformAdminProfilePage.jsx";
 
+import AccountPage from "../modules/account/pages/AccountPage.jsx";
+import RolePage from "../modules/role/pages/RolePage.jsx";
+
 import FeaturePage from "../modules/feature/pages/FeaturePage.jsx";
 import SubscriptionPlanPage from "../modules/subscription-plan/pages/SubscriptionPlanPage.jsx";
 import AvailableSubscriptionPlansPage from "../modules/subscription-plan/pages/AvailableSubscriptionPlansPage.jsx";
 import PlanFeaturePage from "../modules/plan-feature/pages/PlanFeaturePage.jsx";
 import CustomerSubscriptionPage from "../modules/customer-subscription/pages/CustomerSubscriptionPage.jsx";
 import MySubscriptionsPage from "../modules/customer-subscription/pages/MySubscriptionsPage.jsx";
+import PermissionPage from "../modules/permission/pages/PermissionPage.jsx";
 
 const router = createBrowserRouter([
   // PUBLIC ROUTES
@@ -75,6 +79,14 @@ const router = createBrowserRouter([
             element: <AppLayout />,
             children: [
               {
+                path: "/accounts",
+                element: <AccountPage />,
+              },
+              {
+                path: "/roles",
+                element: <RolePage />,
+              },
+              {
                 path: "/my-subscriptions",
                 element: <MySubscriptionsPage />,
               },
@@ -97,6 +109,11 @@ const router = createBrowserRouter([
               {
                 path: "/features",
                 element: <FeaturePage />,
+              },
+
+              {
+                path: "/permissions",
+                element: <PermissionPage />,
               },
               {
                 path: "/subscription-plans",
