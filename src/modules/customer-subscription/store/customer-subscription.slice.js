@@ -4,7 +4,6 @@ import {
   createCustomerSubscription,
   fetchCustomerSubscriptions,
   getCustomerSubscriptionById,
-  deleteCustomerSubscription,
   activateCustomerSubscription,
   cancelCustomerSubscription,
   suspendCustomerSubscription,
@@ -31,7 +30,6 @@ const initialState = {
     list: false,
     create: false,
     details: false,
-    delete: false,
     activate: false,
     cancel: false,
     suspend: false,
@@ -41,7 +39,6 @@ const initialState = {
     list: null,
     create: null,
     details: null,
-    delete: null,
     activate: null,
     cancel: null,
     suspend: null,
@@ -158,7 +155,9 @@ const customerSubscriptionSlice = createSlice({
       .addCase(fetchCustomerSubscriptions.fulfilled, (state, action) => {
         state.loading.list = false;
 
-        state.customerSubscriptions = getResponseData(action.payload) || [];
+        state.customerSubscriptions = Array.isArray(action.payload?.data)
+          ? action.payload.data
+          : [];
 
         state.pagination = {
           ...state.pagination,
@@ -189,41 +188,6 @@ const customerSubscriptionSlice = createSlice({
       })
 
       // -----------------------------------------------------------------------
-      // Delete Customer Subscription
-      // -----------------------------------------------------------------------
-
-      .addCase(deleteCustomerSubscription.pending, (state) => {
-        state.loading.delete = true;
-        state.error.delete = null;
-      })
-      .addCase(deleteCustomerSubscription.fulfilled, (state, action) => {
-        state.loading.delete = false;
-
-        const subscriptionId = String(action.meta.arg);
-
-        const existingCount = state.customerSubscriptions.length;
-
-        state.customerSubscriptions = state.customerSubscriptions.filter(
-          (subscription) => getSubscriptionId(subscription) !== subscriptionId,
-        );
-
-        if (state.customerSubscriptions.length < existingCount) {
-          state.pagination.total = Math.max(0, state.pagination.total - 1);
-        }
-
-        if (
-          getSubscriptionId(state.selectedCustomerSubscription) ===
-          subscriptionId
-        ) {
-          state.selectedCustomerSubscription = null;
-        }
-      })
-      .addCase(deleteCustomerSubscription.rejected, (state, action) => {
-        state.loading.delete = false;
-        state.error.delete = getErrorMessage(action.payload);
-      })
-
-      // -----------------------------------------------------------------------
       // Activate Customer Subscription
       // -----------------------------------------------------------------------
 
@@ -238,11 +202,6 @@ const customerSubscriptionSlice = createSlice({
 
         if (responseSubscription) {
           updateSubscriptionInState(state, responseSubscription);
-        } else {
-          updateSubscriptionInState(state, {
-            id: action.meta.arg.subscriptionId,
-            status: "ACTIVE",
-          });
         }
       })
       .addCase(activateCustomerSubscription.rejected, (state, action) => {
@@ -265,11 +224,6 @@ const customerSubscriptionSlice = createSlice({
 
         if (responseSubscription) {
           updateSubscriptionInState(state, responseSubscription);
-        } else {
-          updateSubscriptionInState(state, {
-            id: action.meta.arg.subscriptionId,
-            status: "CANCELLED",
-          });
         }
       })
       .addCase(cancelCustomerSubscription.rejected, (state, action) => {
@@ -292,11 +246,6 @@ const customerSubscriptionSlice = createSlice({
 
         if (responseSubscription) {
           updateSubscriptionInState(state, responseSubscription);
-        } else {
-          updateSubscriptionInState(state, {
-            id: action.meta.arg.subscriptionId,
-            status: "SUSPENDED",
-          });
         }
       })
       .addCase(suspendCustomerSubscription.rejected, (state, action) => {

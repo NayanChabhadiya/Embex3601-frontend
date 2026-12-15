@@ -19,6 +19,7 @@ import PlatformAdminProfilePage from "../modules/platform-admin/pages/PlatformAd
 
 import AccountPage from "../modules/account/pages/AccountPage.jsx";
 import RolePage from "../modules/role/pages/RolePage.jsx";
+import AccountMembershipPage from "../modules/account-membership/pages/AccountMembershipPage.jsx";
 
 import FeaturePage from "../modules/feature/pages/FeaturePage.jsx";
 import SubscriptionPlanPage from "../modules/subscription-plan/pages/SubscriptionPlanPage.jsx";
@@ -87,6 +88,10 @@ const router = createBrowserRouter([
                 element: <RolePage />,
               },
               {
+                path: "/account-memberships",
+                element: <AccountMembershipPage />,
+              },
+              {
                 path: "/my-subscriptions",
                 element: <MySubscriptionsPage />,
               },
@@ -110,7 +115,6 @@ const router = createBrowserRouter([
                 path: "/features",
                 element: <FeaturePage />,
               },
-
               {
                 path: "/permissions",
                 element: <PermissionPage />,

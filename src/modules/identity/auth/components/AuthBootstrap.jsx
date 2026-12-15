@@ -1,13 +1,27 @@
 import { useEffect, useRef, useState } from "react";
-import { useDispatch } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 
 import { refreshAuthToken } from "../store/auth.thunks.js";
+import { selectIsAuthenticated } from "../store/auth.selectors.js";
+
+import { initializeActiveAccount } from "../../../active-account/store/active-account.bootstrap.js";
+import { selectActiveAccountId } from "../../../active-account/store/active-account.selectors.js";
+
+import { fetchCurrentSubscriptionEntitlement } from "../../../subscription-entitlement/store/subscription-entitlement.thunks.js";
 
 function AuthBootstrap({ children }) {
   const dispatch = useDispatch();
 
   const initialized = useRef(false);
+
+  const isAuthenticated = useSelector(selectIsAuthenticated);
+  const activeAccountId = useSelector(selectActiveAccountId);
+
   const [isBootstrapping, setIsBootstrapping] = useState(true);
+
+  // ---------------------------------------------------------------------------
+  // Restore Authentication Session
+  // ---------------------------------------------------------------------------
 
   useEffect(() => {
     if (initialized.current) return;
@@ -27,6 +41,30 @@ function AuthBootstrap({ children }) {
 
     restoreSession();
   }, [dispatch]);
+
+  // ---------------------------------------------------------------------------
+  // Initialize Active Account
+  // ---------------------------------------------------------------------------
+
+  useEffect(() => {
+    if (isBootstrapping || !isAuthenticated) return;
+
+    dispatch(initializeActiveAccount());
+  }, [dispatch, isAuthenticated, isBootstrapping]);
+
+  // ---------------------------------------------------------------------------
+  // Fetch Active Account Subscription Entitlement
+  // ---------------------------------------------------------------------------
+
+  useEffect(() => {
+    if (!isAuthenticated || !activeAccountId) return;
+
+    dispatch(fetchCurrentSubscriptionEntitlement(activeAccountId));
+  }, [dispatch, isAuthenticated, activeAccountId]);
+
+  // ---------------------------------------------------------------------------
+  // Bootstrap Loading Screen
+  // ---------------------------------------------------------------------------
 
   if (isBootstrapping) {
     return (

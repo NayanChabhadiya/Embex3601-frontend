@@ -33,9 +33,6 @@ export const selectCustomerSubscriptionCreateLoading = (state) =>
 export const selectCustomerSubscriptionDetailsLoading = (state) =>
   selectCustomerSubscriptionState(state)?.loading?.details ?? false;
 
-export const selectCustomerSubscriptionDeleteLoading = (state) =>
-  selectCustomerSubscriptionState(state)?.loading?.delete ?? false;
-
 export const selectCustomerSubscriptionActivateLoading = (state) =>
   selectCustomerSubscriptionState(state)?.loading?.activate ?? false;
 
@@ -60,9 +57,6 @@ export const selectCustomerSubscriptionCreateError = (state) =>
 
 export const selectCustomerSubscriptionDetailsError = (state) =>
   selectCustomerSubscriptionState(state)?.error?.details ?? null;
-
-export const selectCustomerSubscriptionDeleteError = (state) =>
-  selectCustomerSubscriptionState(state)?.error?.delete ?? null;
 
 export const selectCustomerSubscriptionActivateError = (state) =>
   selectCustomerSubscriptionState(state)?.error?.activate ?? null;

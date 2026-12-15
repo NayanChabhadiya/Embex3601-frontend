@@ -6,12 +6,20 @@ import subscriptionEntitlementService from "../services/subscription-entitlement
 // Subscription Entitlement Thunks
 // -----------------------------------------------------------------------------
 
-// Get Current Customer Subscription Entitlement
+// Get Current Account Subscription Entitlement
 export const fetchCurrentSubscriptionEntitlement = createAsyncThunk(
   "subscriptionEntitlement/fetchCurrentSubscriptionEntitlement",
-  async (_, { rejectWithValue }) => {
+  async (accountId, { rejectWithValue }) => {
     try {
-      return await subscriptionEntitlementService.getCurrentSubscriptionEntitlement();
+      if (!accountId || typeof accountId !== "string") {
+        return rejectWithValue({
+          message: "A valid Account ID is required.",
+        });
+      }
+
+      return await subscriptionEntitlementService.getCurrentSubscriptionEntitlement(
+        accountId,
+      );
     } catch (error) {
       return rejectWithValue(
         error.response?.data || {

@@ -15,6 +15,8 @@ import Modal from "../../../components/common/modal/Modal.jsx";
 import Table from "../../../components/common/table/Table.jsx";
 import { useToast } from "../../../components/common/toast/ToastProvider.jsx";
 
+import { selectSelectedAccount } from "../../account/store/account.selectors.js";
+
 import {
   fetchCustomerSubscriptions,
   cancelCustomerSubscription,
@@ -26,6 +28,24 @@ import {
 
 const getSubscriptionId = (subscription) =>
   String(subscription?.id ?? subscription?._id ?? "");
+
+const getAccountId = (account) => {
+  const id = account?.id ?? account?._id ?? null;
+
+  return id === null || id === undefined ? null : String(id);
+};
+
+const getSubscriptionAccountId = (subscription) => {
+  const accountId = subscription?.accountId;
+
+  if (!accountId) return null;
+
+  if (typeof accountId === "object") {
+    return getAccountId(accountId);
+  }
+
+  return String(accountId);
+};
 
 const getErrorMessage = (error) =>
   error?.message ||
@@ -128,6 +148,10 @@ const MySubscriptionsPage = () => {
   // Redux State
   // ---------------------------------------------------------------------------
 
+  const selectedAccount = useSelector(selectSelectedAccount);
+
+  const accountId = getAccountId(selectedAccount);
+
   const subscriptions = useSelector(
     (state) => state.customerSubscription?.customerSubscriptions ?? [],
   );
@@ -155,13 +179,32 @@ const MySubscriptionsPage = () => {
   const [cancelSubscription, setCancelSubscription] = useState(null);
 
   // ---------------------------------------------------------------------------
+  // Account-Specific Subscription Data
+  // ---------------------------------------------------------------------------
+
+  const accountSubscriptions = useMemo(() => {
+    if (!accountId || !Array.isArray(subscriptions)) {
+      return [];
+    }
+
+    return subscriptions.filter(
+      (subscription) => getSubscriptionAccountId(subscription) === accountId,
+    );
+  }, [subscriptions, accountId]);
+
+  // ---------------------------------------------------------------------------
   // Load My Subscriptions
   // ---------------------------------------------------------------------------
 
   const loadSubscriptions = useCallback(
-    (targetPage = page, targetLimit = limit) => {
+    (targetPage = 1, targetLimit = 10) => {
+      if (!accountId) {
+        return Promise.resolve(null);
+      }
+
       return dispatch(
         fetchCustomerSubscriptions({
+          accountId,
           page: targetPage,
           limit: targetLimit,
           sortBy: "createdAt",
@@ -169,19 +212,29 @@ const MySubscriptionsPage = () => {
         }),
       );
     },
-    [dispatch, page, limit],
+    [dispatch, accountId],
   );
 
+  // Reset pagination when selected Account changes.
+
   useEffect(() => {
+    setPage(1);
+  }, [accountId]);
+
+  // Fetch subscriptions for the selected Account.
+
+  useEffect(() => {
+    if (!accountId) return;
+
     loadSubscriptions(page, limit);
-  }, [loadSubscriptions, page, limit]);
+  }, [accountId, page, limit, loadSubscriptions]);
 
   // ---------------------------------------------------------------------------
   // Summary
   // ---------------------------------------------------------------------------
 
   const summary = useMemo(() => {
-    const items = subscriptions || [];
+    const items = accountSubscriptions;
 
     return {
       total: pagination?.total ?? items.length,
@@ -189,7 +242,7 @@ const MySubscriptionsPage = () => {
       active: items.filter((item) => item.status === "ACTIVE").length,
       expired: items.filter((item) => item.status === "EXPIRED").length,
     };
-  }, [subscriptions, pagination]);
+  }, [accountSubscriptions, pagination]);
 
   // ---------------------------------------------------------------------------
   // Details
@@ -227,6 +280,7 @@ const MySubscriptionsPage = () => {
         type: "error",
         message: "Invalid subscription record.",
       });
+
       return;
     }
 
@@ -296,9 +350,9 @@ const MySubscriptionsPage = () => {
         render: (row) => formatDate(row.startsAt),
       },
       {
-        key: "endsAt",
+        key: "expiresAt",
         label: "End Date",
-        render: (row) => formatDate(row.endsAt),
+        render: (row) => formatDate(row.expiresAt),
       },
       {
         key: "actions",
@@ -340,7 +394,7 @@ const MySubscriptionsPage = () => {
             <GridItem>
               <SummaryCard
                 title="Total Subscriptions"
-                value={summary.total}
+                value={accountId ? summary.total : 0}
                 description="All subscription records"
               />
             </GridItem>
@@ -348,7 +402,7 @@ const MySubscriptionsPage = () => {
             <GridItem>
               <SummaryCard
                 title="Pending"
-                value={summary.pending}
+                value={accountId ? summary.pending : 0}
                 description="Pending on current page"
               />
             </GridItem>
@@ -356,7 +410,7 @@ const MySubscriptionsPage = () => {
             <GridItem>
               <SummaryCard
                 title="Active"
-                value={summary.active}
+                value={accountId ? summary.active : 0}
                 description="Active on current page"
               />
             </GridItem>
@@ -364,16 +418,24 @@ const MySubscriptionsPage = () => {
             <GridItem>
               <SummaryCard
                 title="Expired"
-                value={summary.expired}
+                value={accountId ? summary.expired : 0}
                 description="Expired on current page"
               />
             </GridItem>
           </Grid>
         </div>
 
+        {/* Account Selection Notice */}
+
+        {!accountId && (
+          <div className="my-subscriptions-page__error" role="alert">
+            <p>Please select an account to view its subscription history.</p>
+          </div>
+        )}
+
         {/* Error */}
 
-        {errors?.list && !loading?.list && (
+        {accountId && errors?.list && !loading?.list && (
           <div className="my-subscriptions-page__error" role="alert">
             <p>{getErrorMessage(errors.list)}</p>
 
@@ -388,22 +450,24 @@ const MySubscriptionsPage = () => {
 
         {/* Subscription Table */}
 
-        <section className="my-subscriptions-page__table-section">
-          <Table
-            title="My Subscription History"
-            columns={columns}
-            data={subscriptions || []}
-            rowKey="id"
-            loading={Boolean(loading?.list)}
-            emptyMessage="You have not submitted any subscription requests yet."
-            pagination={pagination}
-            onPageChange={(nextPage) => setPage(nextPage)}
-            onLimitChange={(nextLimit) => {
-              setLimit(nextLimit);
-              setPage(1);
-            }}
-          />
-        </section>
+        {accountId && (
+          <section className="my-subscriptions-page__table-section">
+            <Table
+              title="My Subscription History"
+              columns={columns}
+              data={accountSubscriptions}
+              rowKey="id"
+              loading={Boolean(loading?.list)}
+              emptyMessage="You have not submitted any subscription requests yet."
+              pagination={pagination}
+              onPageChange={(nextPage) => setPage(nextPage)}
+              onLimitChange={(nextLimit) => {
+                setLimit(nextLimit);
+                setPage(1);
+              }}
+            />
+          </section>
+        )}
 
         {/* Subscription Details Modal */}
 
@@ -509,9 +573,9 @@ const MySubscriptionsPage = () => {
                   </div>
 
                   <div className="my-subscriptions-page__detail-item">
-                    <span>Ends At</span>
+                    <span>Expires At</span>
                     <strong>
-                      {formatDateTime(selectedSubscription.endsAt)}
+                      {formatDateTime(selectedSubscription.expiresAt)}
                     </strong>
                   </div>
 

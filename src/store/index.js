@@ -2,6 +2,7 @@ import { configureStore } from "@reduxjs/toolkit";
 
 import authReducer from "../modules/identity/auth/store/auth.slice.js";
 import { configureAuthRuntime } from "../services/api/auth-runtime.js";
+
 import platformAdminReducer from "../modules/platform-admin/store/platform-admin.slice.js";
 import profileReducer from "../modules/profile/store/profile.slice.js";
 import featureReducer from "../modules/feature/store/feature.slice.js";
@@ -9,8 +10,11 @@ import subscriptionPlanReducer from "../modules/subscription-plan/store/subscrip
 import planFeatureReducer from "../modules/plan-feature/store/plan-feature.slice.js";
 import customerSubscriptionReducer from "../modules/customer-subscription/store/customer-subscription.slice.js";
 import subscriptionEntitlementReducer from "../modules/subscription-entitlement/store/subscription-entitlement.slice.js";
+
 import accountReducer from "../modules/account/store/account.slice.js";
+import activeAccountReducer from "../modules/active-account/store/active-account.slice.js";
 import accountMembershipReducer from "../modules/account-membership/store/account-membership.slice.js";
+
 import roleReducer from "../modules/role/store/role.slice.js";
 import permissionReducer from "../modules/permission/store/permission.slice.js";
 
@@ -24,8 +28,11 @@ const store = configureStore({
     planFeature: planFeatureReducer,
     customerSubscription: customerSubscriptionReducer,
     subscriptionEntitlement: subscriptionEntitlementReducer,
+
     account: accountReducer,
+    activeAccount: activeAccountReducer,
     accountMembership: accountMembershipReducer,
+
     role: roleReducer,
     permission: permissionReducer,
   },

@@ -35,7 +35,7 @@ const customerSubscriptionService = Object.freeze({
     return response.data;
   },
 
-  // Activate Customer Subscription
+  // Activate Customer Subscription (Platform Admin)
   activateCustomerSubscription: async (subscriptionId, payload = {}) => {
     const response = await apiClient.patch(
       API_ENDPOINTS.CUSTOMER_SUBSCRIPTION.ACTIVATE(subscriptionId),
@@ -55,20 +55,11 @@ const customerSubscriptionService = Object.freeze({
     return response.data;
   },
 
-  // Suspend Customer Subscription
+  // Suspend Customer Subscription (Platform Admin)
   suspendCustomerSubscription: async (subscriptionId, payload = {}) => {
     const response = await apiClient.patch(
       API_ENDPOINTS.CUSTOMER_SUBSCRIPTION.SUSPEND(subscriptionId),
       payload,
-    );
-
-    return response.data;
-  },
-
-  // Delete Customer Subscription (Soft Delete)
-  deleteCustomerSubscription: async (subscriptionId) => {
-    const response = await apiClient.delete(
-      API_ENDPOINTS.CUSTOMER_SUBSCRIPTION.BY_ID(subscriptionId),
     );
 
     return response.data;

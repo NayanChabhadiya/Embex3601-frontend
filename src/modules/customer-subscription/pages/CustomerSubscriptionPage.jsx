@@ -1,4 +1,6 @@
+
 import "../styles/customer-subscription.scss";
+
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 
@@ -18,7 +20,6 @@ import { useToast } from "../../../components/common/toast/ToastProvider.jsx";
 
 import {
   fetchCustomerSubscriptions,
-  deleteCustomerSubscription,
   activateCustomerSubscription,
   suspendCustomerSubscription,
 } from "../store/customer-subscription.thunks.js";
@@ -55,6 +56,18 @@ const ACTIVATION_SOURCE_OPTIONS = [
 
 const getSubscriptionId = (subscription) =>
   String(subscription?.id ?? subscription?._id ?? "");
+
+const getAccountId = (subscription) => {
+  const accountId = subscription?.accountId;
+
+  if (!accountId) return "—";
+
+  if (typeof accountId === "object") {
+    return String(accountId.id ?? accountId._id ?? "—");
+  }
+
+  return String(accountId);
+};
 
 const getErrorMessage = (error) =>
   error?.message ||
@@ -93,7 +106,10 @@ const formatDateTime = (value) => {
 };
 
 const formatAmount = (amount, currency = "INR") => {
-  const numericAmount = Number(amount);
+  const numericAmount =
+    typeof amount === "object" && amount !== null
+      ? Number(amount.$numberDecimal ?? amount.toString())
+      : Number(amount);
 
   if (!Number.isFinite(numericAmount)) return "—";
 
@@ -158,23 +174,27 @@ const CustomerSubscriptionPage = () => {
   // ---------------------------------------------------------------------------
 
   const subscriptions = useSelector(
-    (state) => state.customerSubscription.customerSubscriptions,
+    (state) => state.customerSubscription?.customerSubscriptions ?? [],
   );
 
   const pagination = useSelector(
-    (state) => state.customerSubscription.pagination,
+    (state) => state.customerSubscription?.pagination,
   );
 
-  const loading = useSelector((state) => state.customerSubscription.loading);
+  const loading = useSelector(
+    (state) => state.customerSubscription?.loading ?? {},
+  );
 
-  const errors = useSelector((state) => state.customerSubscription.error);
+  const errors = useSelector(
+    (state) => state.customerSubscription?.error ?? {},
+  );
 
   // ---------------------------------------------------------------------------
   // Local State
   // ---------------------------------------------------------------------------
 
   const [search, setSearch] = useState("");
-  const [userIdFilter, setUserIdFilter] = useState("");
+  const [accountIdFilter, setAccountIdFilter] = useState("");
   const [planIdFilter, setPlanIdFilter] = useState("");
   const [statusFilter, setStatusFilter] = useState("");
   const [paymentStatusFilter, setPaymentStatusFilter] = useState("");
@@ -184,7 +204,6 @@ const CustomerSubscriptionPage = () => {
   const [limit, setLimit] = useState(10);
 
   const [selectedSubscription, setSelectedSubscription] = useState(null);
-  const [deleteSubscription, setDeleteSubscription] = useState(null);
   const [actionSubscription, setActionSubscription] = useState(null);
   const [actionType, setActionType] = useState("");
 
@@ -193,13 +212,13 @@ const CustomerSubscriptionPage = () => {
   // ---------------------------------------------------------------------------
 
   const loadSubscriptions = useCallback(
-    (targetPage = page, targetLimit = limit) => {
+    (targetPage = 1, targetLimit = 10) => {
       return dispatch(
         fetchCustomerSubscriptions({
           page: targetPage,
           limit: targetLimit,
           search: search.trim() || undefined,
-          userId: userIdFilter.trim() || undefined,
+          accountId: accountIdFilter.trim() || undefined,
           subscriptionPlanId: planIdFilter.trim() || undefined,
           status: statusFilter || undefined,
           paymentStatus: paymentStatusFilter || undefined,
@@ -211,10 +230,8 @@ const CustomerSubscriptionPage = () => {
     },
     [
       dispatch,
-      page,
-      limit,
       search,
-      userIdFilter,
+      accountIdFilter,
       planIdFilter,
       statusFilter,
       paymentStatusFilter,
@@ -231,7 +248,7 @@ const CustomerSubscriptionPage = () => {
   // ---------------------------------------------------------------------------
 
   const summary = useMemo(() => {
-    const items = subscriptions || [];
+    const items = Array.isArray(subscriptions) ? subscriptions : [];
 
     return {
       total: pagination?.total ?? items.length,
@@ -255,8 +272,8 @@ const CustomerSubscriptionPage = () => {
     resetPage();
   };
 
-  const handleUserIdChange = (event) => {
-    setUserIdFilter(event.target.value);
+  const handleAccountIdChange = (event) => {
+    setAccountIdFilter(event.target.value);
     resetPage();
   };
 
@@ -282,7 +299,7 @@ const CustomerSubscriptionPage = () => {
 
   const clearFilters = () => {
     setSearch("");
-    setUserIdFilter("");
+    setAccountIdFilter("");
     setPlanIdFilter("");
     setStatusFilter("");
     setPaymentStatusFilter("");
@@ -292,11 +309,11 @@ const CustomerSubscriptionPage = () => {
 
   const hasActiveFilters = Boolean(
     search ||
-    userIdFilter ||
-    planIdFilter ||
-    statusFilter ||
-    paymentStatusFilter ||
-    activationSourceFilter,
+      accountIdFilter ||
+      planIdFilter ||
+      statusFilter ||
+      paymentStatusFilter ||
+      activationSourceFilter,
   );
 
   // ---------------------------------------------------------------------------
@@ -332,6 +349,15 @@ const CustomerSubscriptionPage = () => {
 
     const subscriptionId = getSubscriptionId(actionSubscription);
 
+    if (!subscriptionId) {
+      showToast({
+        type: "error",
+        message: "Invalid subscription record.",
+      });
+
+      return;
+    }
+
     try {
       if (actionType === "ACTIVATE") {
         await dispatch(
@@ -345,9 +371,7 @@ const CustomerSubscriptionPage = () => {
           type: "success",
           message: "Customer subscription activated successfully.",
         });
-      }
-
-      if (actionType === "SUSPEND") {
+      } else if (actionType === "SUSPEND") {
         await dispatch(
           suspendCustomerSubscription({
             subscriptionId,
@@ -374,50 +398,6 @@ const CustomerSubscriptionPage = () => {
   };
 
   // ---------------------------------------------------------------------------
-  // Delete
-  // ---------------------------------------------------------------------------
-
-  const openDeleteModal = (subscription) => {
-    setDeleteSubscription(subscription);
-  };
-
-  const closeDeleteModal = () => {
-    if (loading?.delete) return;
-
-    setDeleteSubscription(null);
-  };
-
-  const handleDelete = async () => {
-    if (!deleteSubscription) return;
-
-    try {
-      await dispatch(
-        deleteCustomerSubscription(getSubscriptionId(deleteSubscription)),
-      ).unwrap();
-
-      showToast({
-        type: "success",
-        message: "Customer subscription deleted successfully.",
-      });
-
-      setDeleteSubscription(null);
-
-      const nextPage = subscriptions.length === 1 && page > 1 ? page - 1 : page;
-
-      if (nextPage !== page) {
-        setPage(nextPage);
-      } else {
-        await loadSubscriptions(page, limit).unwrap();
-      }
-    } catch (error) {
-      showToast({
-        type: "error",
-        message: getErrorMessage(error),
-      });
-    }
-  };
-
-  // ---------------------------------------------------------------------------
   // Table Columns
   // ---------------------------------------------------------------------------
 
@@ -434,11 +414,11 @@ const CustomerSubscriptionPage = () => {
         ),
       },
       {
-        key: "userId",
-        label: "Customer ID",
+        key: "accountId",
+        label: "Account ID",
         render: (row) => (
           <span className="customer-subscription-page__customer-id">
-            {row.userId || "—"}
+            {getAccountId(row)}
           </span>
         ),
       },
@@ -476,16 +456,19 @@ const CustomerSubscriptionPage = () => {
         render: (row) => formatDate(row.startsAt),
       },
       {
-        key: "endsAt",
-        label: "End Date",
-        render: (row) => formatDate(row.endsAt),
+        key: "expiresAt",
+        label: "Expiry Date",
+        render: (row) => formatDate(row.expiresAt),
       },
       {
         key: "actions",
         label: "Actions",
         render: (row) => (
           <div className="customer-subscription-page__table-actions">
-            <Button variant="secondary" onClick={() => openDetailsModal(row)}>
+            <Button
+              variant="secondary"
+              onClick={() => openDetailsModal(row)}
+            >
               View
             </Button>
 
@@ -504,12 +487,6 @@ const CustomerSubscriptionPage = () => {
                 onClick={() => openActionModal(row, "SUSPEND")}
               >
                 Suspend
-              </Button>
-            )}
-
-            {!["ACTIVE", "SUSPENDED"].includes(row.status) && (
-              <Button variant="danger" onClick={() => openDeleteModal(row)}>
-                Delete
               </Button>
             )}
           </div>
@@ -590,10 +567,10 @@ const CustomerSubscriptionPage = () => {
           />
 
           <Input
-            name="userId"
-            placeholder="Customer User ID"
-            value={userIdFilter}
-            onChange={handleUserIdChange}
+            name="accountId"
+            placeholder="Account ID"
+            value={accountIdFilter}
+            onChange={handleAccountIdChange}
           />
 
           <Input
@@ -638,7 +615,7 @@ const CustomerSubscriptionPage = () => {
 
         <section className="customer-subscription-page__table-section">
           {errors?.list && !loading?.list && (
-            <div className="customer-subscription-page__error">
+            <div className="customer-subscription-page__error" role="alert">
               <p>{getErrorMessage(errors.list)}</p>
 
               <Button
@@ -653,7 +630,7 @@ const CustomerSubscriptionPage = () => {
           <Table
             title="Customer Subscription List"
             columns={columns}
-            data={subscriptions || []}
+            data={subscriptions}
             rowKey="id"
             loading={Boolean(loading?.list)}
             emptyMessage={
@@ -698,8 +675,8 @@ const CustomerSubscriptionPage = () => {
                   </div>
 
                   <div className="customer-subscription-page__detail-item">
-                    <span>Customer User ID</span>
-                    <strong>{selectedSubscription.userId || "—"}</strong>
+                    <span>Account ID</span>
+                    <strong>{getAccountId(selectedSubscription)}</strong>
                   </div>
 
                   <div className="customer-subscription-page__detail-item">
@@ -786,9 +763,9 @@ const CustomerSubscriptionPage = () => {
                   </div>
 
                   <div className="customer-subscription-page__detail-item">
-                    <span>Ends At</span>
+                    <span>Expires At</span>
                     <strong>
-                      {formatDateTime(selectedSubscription.endsAt)}
+                      {formatDateTime(selectedSubscription.expiresAt)}
                     </strong>
                   </div>
 
@@ -881,7 +858,7 @@ const CustomerSubscriptionPage = () => {
             </p>
 
             <p>
-              <strong>Customer ID:</strong> {actionSubscription?.userId || "—"}
+              <strong>Account ID:</strong> {getAccountId(actionSubscription)}
             </p>
 
             {actionType === "ACTIVATE" && (
@@ -913,51 +890,6 @@ const CustomerSubscriptionPage = () => {
               onClick={handleLifecycleAction}
             >
               {actionType === "ACTIVATE" ? "Activate" : "Suspend"}
-            </Button>
-          </div>
-        </Modal>
-
-        {/* Delete Confirmation Modal */}
-
-        <Modal
-          isOpen={Boolean(deleteSubscription)}
-          onClose={closeDeleteModal}
-          title="Delete Customer Subscription"
-          size="small"
-          closeOnOverlayClick={false}
-        >
-          <div className="customer-subscription-page__confirm">
-            <p>Are you sure you want to delete this customer subscription?</p>
-
-            <p>
-              <strong>Plan:</strong> {getPlanName(deleteSubscription)}
-            </p>
-
-            <p>
-              <strong>Customer ID:</strong> {deleteSubscription?.userId || "—"}
-            </p>
-
-            <p>
-              This action will soft-delete the subscription. Active and
-              suspended subscriptions cannot be deleted.
-            </p>
-          </div>
-
-          <div className="customer-subscription-page__modal-actions">
-            <Button
-              variant="secondary"
-              onClick={closeDeleteModal}
-              disabled={loading?.delete}
-            >
-              Cancel
-            </Button>
-
-            <Button
-              variant="danger"
-              loading={Boolean(loading?.delete)}
-              onClick={handleDelete}
-            >
-              Delete
             </Button>
           </div>
         </Modal>

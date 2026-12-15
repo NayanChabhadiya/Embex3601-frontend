@@ -57,25 +57,7 @@ export const getCustomerSubscriptionById = createAsyncThunk(
   },
 );
 
-// Delete Customer Subscription
-export const deleteCustomerSubscription = createAsyncThunk(
-  "customerSubscription/deleteCustomerSubscription",
-  async (subscriptionId, { rejectWithValue }) => {
-    try {
-      return await customerSubscriptionService.deleteCustomerSubscription(
-        subscriptionId,
-      );
-    } catch (error) {
-      return rejectWithValue(
-        error.response?.data || {
-          message: "Failed to delete customer subscription.",
-        },
-      );
-    }
-  },
-);
-
-// Activate Customer Subscription
+// Activate Customer Subscription (Platform Admin)
 export const activateCustomerSubscription = createAsyncThunk(
   "customerSubscription/activateCustomerSubscription",
   async ({ subscriptionId, payload = {} }, { rejectWithValue }) => {
@@ -113,7 +95,7 @@ export const cancelCustomerSubscription = createAsyncThunk(
   },
 );
 
-// Suspend Customer Subscription
+// Suspend Customer Subscription (Platform Admin)
 export const suspendCustomerSubscription = createAsyncThunk(
   "customerSubscription/suspendCustomerSubscription",
   async ({ subscriptionId, payload = {} }, { rejectWithValue }) => {

@@ -1,5 +1,15 @@
+const EMPTY_ARRAY = Object.freeze([]);
+const EMPTY_OBJECT = Object.freeze({});
+
 const selectSubscriptionEntitlementState = (state) =>
   state.subscriptionEntitlement;
+
+// -----------------------------------------------------------------------------
+// Account Context
+// -----------------------------------------------------------------------------
+
+export const selectSubscriptionEntitlementAccountId = (state) =>
+  selectSubscriptionEntitlementState(state)?.accountId ?? null;
 
 // -----------------------------------------------------------------------------
 // Subscription Entitlement Data
@@ -15,10 +25,10 @@ export const selectSubscriptionEntitlementDenialReason = (state) =>
   selectSubscriptionEntitlement(state)?.denialReason ?? null;
 
 export const selectSubscriptionEntitlementFeatures = (state) =>
-  selectSubscriptionEntitlement(state)?.features ?? [];
+  selectSubscriptionEntitlement(state)?.features ?? EMPTY_ARRAY;
 
 export const selectSubscriptionEntitlementLimits = (state) =>
-  selectSubscriptionEntitlement(state)?.limits ?? {};
+  selectSubscriptionEntitlement(state)?.limits ?? EMPTY_OBJECT;
 
 export const selectSubscriptionEntitlementStatus = (state) =>
   selectSubscriptionEntitlement(state)?.subscriptionStatus ?? null;
@@ -26,8 +36,8 @@ export const selectSubscriptionEntitlementStatus = (state) =>
 export const selectSubscriptionEntitlementStartsAt = (state) =>
   selectSubscriptionEntitlement(state)?.startsAt ?? null;
 
-export const selectSubscriptionEntitlementEndsAt = (state) =>
-  selectSubscriptionEntitlement(state)?.endsAt ?? null;
+export const selectSubscriptionEntitlementExpiresAt = (state) =>
+  selectSubscriptionEntitlement(state)?.expiresAt ?? null;
 
 export const selectSubscriptionEntitlementResolvedAt = (state) =>
   selectSubscriptionEntitlement(state)?.resolvedAt ?? null;

@@ -7,8 +7,6 @@ import SummaryCard from "../../components/common/card/SummaryCard";
 import Grid from "../../components/common/grid/Grid";
 import { Table } from "../../components/common";
 
-import { fetchCurrentSubscriptionEntitlement } from "../../modules/subscription-entitlement/store/subscription-entitlement.thunks.js";
-
 import {
   selectSubscriptionEntitlement,
   selectSubscriptionEntitlementAccess,
@@ -17,7 +15,7 @@ import {
   selectSubscriptionEntitlementLimits,
   selectSubscriptionEntitlementStatus,
   selectSubscriptionEntitlementStartsAt,
-  selectSubscriptionEntitlementEndsAt,
+  selectSubscriptionEntitlementExpiresAt,
   selectSubscriptionEntitlementLoading,
   selectSubscriptionEntitlementError,
 } from "../../modules/subscription-entitlement/store/subscription-entitlement.selectors.js";
@@ -38,17 +36,9 @@ function Dashboard() {
   const limits = useSelector(selectSubscriptionEntitlementLimits);
   const subscriptionStatus = useSelector(selectSubscriptionEntitlementStatus);
   const startsAt = useSelector(selectSubscriptionEntitlementStartsAt);
-  const endsAt = useSelector(selectSubscriptionEntitlementEndsAt);
+  const endsAt = useSelector(selectSubscriptionEntitlementExpiresAt);
   const entitlementLoading = useSelector(selectSubscriptionEntitlementLoading);
   const entitlementError = useSelector(selectSubscriptionEntitlementError);
-
-  // ---------------------------------------------------------------------------
-  // Fetch Subscription Entitlement
-  // ---------------------------------------------------------------------------
-
-  useEffect(() => {
-    dispatch(fetchCurrentSubscriptionEntitlement());
-  }, [dispatch]);
 
   // ---------------------------------------------------------------------------
   // Dashboard State

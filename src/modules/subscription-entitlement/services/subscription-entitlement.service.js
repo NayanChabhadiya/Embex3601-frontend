@@ -6,10 +6,19 @@ import API_ENDPOINTS from "../../../services/api/endpoints.js";
 // -----------------------------------------------------------------------------
 
 const subscriptionEntitlementService = Object.freeze({
-  // Get Current Customer Subscription Entitlement
-  getCurrentSubscriptionEntitlement: async () => {
+  // Get Current Account Subscription Entitlement
+  getCurrentSubscriptionEntitlement: async (accountId) => {
+    if (!accountId || typeof accountId !== "string") {
+      throw new Error("A valid Account ID is required.");
+    }
+
     const response = await apiClient.get(
       API_ENDPOINTS.SUBSCRIPTION_ENTITLEMENT.CURRENT,
+      {
+        params: {
+          accountId,
+        },
+      },
     );
 
     return response.data;
