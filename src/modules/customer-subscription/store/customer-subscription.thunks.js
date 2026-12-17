@@ -5,24 +5,6 @@ import customerSubscriptionService from "../services/customer-subscription.servi
 // Customer Subscription Thunks
 // -----------------------------------------------------------------------------
 
-// Create Customer Subscription
-export const createCustomerSubscription = createAsyncThunk(
-  "customerSubscription/createCustomerSubscription",
-  async (payload, { rejectWithValue }) => {
-    try {
-      return await customerSubscriptionService.createCustomerSubscription(
-        payload,
-      );
-    } catch (error) {
-      return rejectWithValue(
-        error.response?.data || {
-          message: "Failed to create customer subscription.",
-        },
-      );
-    }
-  },
-);
-
 // Get All Customer Subscriptions
 export const fetchCustomerSubscriptions = createAsyncThunk(
   "customerSubscription/fetchCustomerSubscriptions",
@@ -51,25 +33,6 @@ export const getCustomerSubscriptionById = createAsyncThunk(
       return rejectWithValue(
         error.response?.data || {
           message: "Failed to fetch customer subscription.",
-        },
-      );
-    }
-  },
-);
-
-// Activate Customer Subscription (Platform Admin)
-export const activateCustomerSubscription = createAsyncThunk(
-  "customerSubscription/activateCustomerSubscription",
-  async ({ subscriptionId, payload = {} }, { rejectWithValue }) => {
-    try {
-      return await customerSubscriptionService.activateCustomerSubscription(
-        subscriptionId,
-        payload,
-      );
-    } catch (error) {
-      return rejectWithValue(
-        error.response?.data || {
-          message: "Failed to activate customer subscription.",
         },
       );
     }

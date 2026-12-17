@@ -6,16 +6,6 @@ import API_ENDPOINTS from "../../../services/api/endpoints.js";
 // -----------------------------------------------------------------------------
 
 const customerSubscriptionService = Object.freeze({
-  // Create Customer Subscription
-  createCustomerSubscription: async (payload) => {
-    const response = await apiClient.post(
-      API_ENDPOINTS.CUSTOMER_SUBSCRIPTION.CREATE,
-      payload,
-    );
-
-    return response.data;
-  },
-
   // Get All Customer Subscriptions
   getCustomerSubscriptions: async (params = {}) => {
     const response = await apiClient.get(
@@ -30,16 +20,6 @@ const customerSubscriptionService = Object.freeze({
   getCustomerSubscriptionById: async (subscriptionId) => {
     const response = await apiClient.get(
       API_ENDPOINTS.CUSTOMER_SUBSCRIPTION.BY_ID(subscriptionId),
-    );
-
-    return response.data;
-  },
-
-  // Activate Customer Subscription (Platform Admin)
-  activateCustomerSubscription: async (subscriptionId, payload = {}) => {
-    const response = await apiClient.patch(
-      API_ENDPOINTS.CUSTOMER_SUBSCRIPTION.ACTIVATE(subscriptionId),
-      payload,
     );
 
     return response.data;

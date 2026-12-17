@@ -72,15 +72,34 @@ const API_ENDPOINTS = Object.freeze({
   CUSTOMER_SUBSCRIPTION: Object.freeze({
     BASE: "/customer-subscriptions",
     LIST: "/customer-subscriptions",
-    CREATE: "/customer-subscriptions",
     BY_ID: (subscriptionId) =>
       `/customer-subscriptions/${encodeURIComponent(subscriptionId)}`,
-    ACTIVATE: (subscriptionId) =>
-      `/customer-subscriptions/${encodeURIComponent(subscriptionId)}/activate`,
+
     CANCEL: (subscriptionId) =>
       `/customer-subscriptions/${encodeURIComponent(subscriptionId)}/cancel`,
     SUSPEND: (subscriptionId) =>
       `/customer-subscriptions/${encodeURIComponent(subscriptionId)}/suspend`,
+  }),
+
+  // ---------------------------------------------------------------------------
+  // Subscription Request Module
+  // ---------------------------------------------------------------------------
+
+  SUBSCRIPTION_REQUEST: Object.freeze({
+    BASE: "/subscription-requests",
+    LIST: "/subscription-requests",
+    CREATE: "/subscription-requests",
+
+    ADMIN_LIST: "/subscription-requests/admin",
+
+    BY_ID: (requestId) =>
+      `/subscription-requests/${encodeURIComponent(requestId)}`,
+
+    APPROVE: (requestId) =>
+      `/subscription-requests/${encodeURIComponent(requestId)}/approve`,
+
+    REJECT: (requestId) =>
+      `/subscription-requests/${encodeURIComponent(requestId)}/reject`,
   }),
 
   // ---------------------------------------------------------------------------

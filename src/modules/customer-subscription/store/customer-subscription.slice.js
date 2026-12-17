@@ -1,10 +1,8 @@
 import { createSlice } from "@reduxjs/toolkit";
 
 import {
-  createCustomerSubscription,
   fetchCustomerSubscriptions,
   getCustomerSubscriptionById,
-  activateCustomerSubscription,
   cancelCustomerSubscription,
   suspendCustomerSubscription,
 } from "./customer-subscription.thunks.js";
@@ -28,18 +26,14 @@ const initialState = {
 
   loading: {
     list: false,
-    create: false,
     details: false,
-    activate: false,
     cancel: false,
     suspend: false,
   },
 
   error: {
     list: null,
-    create: null,
     details: null,
-    activate: null,
     cancel: null,
     suspend: null,
   },
@@ -123,28 +117,6 @@ const customerSubscriptionSlice = createSlice({
     builder
 
       // -----------------------------------------------------------------------
-      // Create Customer Subscription
-      // -----------------------------------------------------------------------
-
-      .addCase(createCustomerSubscription.pending, (state) => {
-        state.loading.create = true;
-        state.error.create = null;
-      })
-      .addCase(createCustomerSubscription.fulfilled, (state, action) => {
-        state.loading.create = false;
-
-        const subscription = getResponseData(action.payload);
-
-        if (subscription) {
-          state.selectedCustomerSubscription = subscription;
-        }
-      })
-      .addCase(createCustomerSubscription.rejected, (state, action) => {
-        state.loading.create = false;
-        state.error.create = getErrorMessage(action.payload);
-      })
-
-      // -----------------------------------------------------------------------
       // Get All Customer Subscriptions
       // -----------------------------------------------------------------------
 
@@ -185,28 +157,6 @@ const customerSubscriptionSlice = createSlice({
       .addCase(getCustomerSubscriptionById.rejected, (state, action) => {
         state.loading.details = false;
         state.error.details = getErrorMessage(action.payload);
-      })
-
-      // -----------------------------------------------------------------------
-      // Activate Customer Subscription
-      // -----------------------------------------------------------------------
-
-      .addCase(activateCustomerSubscription.pending, (state) => {
-        state.loading.activate = true;
-        state.error.activate = null;
-      })
-      .addCase(activateCustomerSubscription.fulfilled, (state, action) => {
-        state.loading.activate = false;
-
-        const responseSubscription = getResponseData(action.payload);
-
-        if (responseSubscription) {
-          updateSubscriptionInState(state, responseSubscription);
-        }
-      })
-      .addCase(activateCustomerSubscription.rejected, (state, action) => {
-        state.loading.activate = false;
-        state.error.activate = getErrorMessage(action.payload);
       })
 
       // -----------------------------------------------------------------------

@@ -1,4 +1,3 @@
-
 import "../styles/customer-subscription.scss";
 
 import { useCallback, useEffect, useMemo, useState } from "react";
@@ -20,7 +19,6 @@ import { useToast } from "../../../components/common/toast/ToastProvider.jsx";
 
 import {
   fetchCustomerSubscriptions,
-  activateCustomerSubscription,
   suspendCustomerSubscription,
 } from "../store/customer-subscription.thunks.js";
 
@@ -29,11 +27,11 @@ import {
 // -----------------------------------------------------------------------------
 
 const STATUS_OPTIONS = [
-  { label: "Pending", value: "PENDING" },
   { label: "Active", value: "ACTIVE" },
   { label: "Suspended", value: "SUSPENDED" },
   { label: "Expired", value: "EXPIRED" },
   { label: "Cancelled", value: "CANCELLED" },
+  { label: "Replaced", value: "REPLACED" },
 ];
 
 const PAYMENT_STATUS_OPTIONS = [
@@ -148,6 +146,7 @@ const getStatusVariant = (status) => {
 
     case "EXPIRED":
     case "CANCELLED":
+    case "REPLACED":
     case "REFUNDED":
       return "neutral";
 
@@ -252,7 +251,6 @@ const CustomerSubscriptionPage = () => {
 
     return {
       total: pagination?.total ?? items.length,
-      pending: items.filter((item) => item.status === "PENDING").length,
       active: items.filter((item) => item.status === "ACTIVE").length,
       suspended: items.filter((item) => item.status === "SUSPENDED").length,
       expired: items.filter((item) => item.status === "EXPIRED").length,
@@ -309,11 +307,11 @@ const CustomerSubscriptionPage = () => {
 
   const hasActiveFilters = Boolean(
     search ||
-      accountIdFilter ||
-      planIdFilter ||
-      statusFilter ||
-      paymentStatusFilter ||
-      activationSourceFilter,
+    accountIdFilter ||
+    planIdFilter ||
+    statusFilter ||
+    paymentStatusFilter ||
+    activationSourceFilter,
   );
 
   // ---------------------------------------------------------------------------
@@ -338,14 +336,14 @@ const CustomerSubscriptionPage = () => {
   };
 
   const closeActionModal = () => {
-    if (loading?.activate || loading?.suspend) return;
+    if (loading?.suspend) return;
 
     setActionSubscription(null);
     setActionType("");
   };
 
   const handleLifecycleAction = async () => {
-    if (!actionSubscription || !actionType) return;
+    if (!actionSubscription || actionType !== "SUSPEND") return;
 
     const subscriptionId = getSubscriptionId(actionSubscription);
 
@@ -359,31 +357,17 @@ const CustomerSubscriptionPage = () => {
     }
 
     try {
-      if (actionType === "ACTIVATE") {
-        await dispatch(
-          activateCustomerSubscription({
-            subscriptionId,
-            payload: {},
-          }),
-        ).unwrap();
+      await dispatch(
+        suspendCustomerSubscription({
+          subscriptionId,
+          payload: {},
+        }),
+      ).unwrap();
 
-        showToast({
-          type: "success",
-          message: "Customer subscription activated successfully.",
-        });
-      } else if (actionType === "SUSPEND") {
-        await dispatch(
-          suspendCustomerSubscription({
-            subscriptionId,
-            payload: {},
-          }),
-        ).unwrap();
-
-        showToast({
-          type: "success",
-          message: "Customer subscription suspended successfully.",
-        });
-      }
+      showToast({
+        type: "success",
+        message: "Customer subscription suspended successfully.",
+      });
 
       setActionSubscription(null);
       setActionType("");
@@ -465,21 +449,9 @@ const CustomerSubscriptionPage = () => {
         label: "Actions",
         render: (row) => (
           <div className="customer-subscription-page__table-actions">
-            <Button
-              variant="secondary"
-              onClick={() => openDetailsModal(row)}
-            >
+            <Button variant="secondary" onClick={() => openDetailsModal(row)}>
               View
             </Button>
-
-            {row.status === "PENDING" && (
-              <Button
-                variant="secondary"
-                onClick={() => openActionModal(row, "ACTIVATE")}
-              >
-                Activate
-              </Button>
-            )}
 
             {row.status === "ACTIVE" && (
               <Button
@@ -507,26 +479,18 @@ const CustomerSubscriptionPage = () => {
 
         <PageHeader
           title="Customer Subscriptions"
-          description="View and manage customer subscription requests, activation and lifecycle."
+          description="View and manage customer subscriptions and their lifecycle."
         />
 
         {/* Summary Cards */}
 
         <div className="customer-subscription-page__summary">
-          <Grid columns={5} gap={16}>
+          <Grid columns={4} gap={16}>
             <GridItem>
               <SummaryCard
                 title="Total Subscriptions"
                 value={summary.total}
                 description="All matching records"
-              />
-            </GridItem>
-
-            <GridItem>
-              <SummaryCard
-                title="Pending"
-                value={summary.pending}
-                description="Pending on current page"
               />
             </GridItem>
 
@@ -833,24 +797,19 @@ const CustomerSubscriptionPage = () => {
           </div>
         </Modal>
 
-        {/* Activate / Suspend Confirmation Modal */}
+        {/* Suspend Confirmation Modal */}
 
         <Modal
           isOpen={Boolean(actionSubscription)}
           onClose={closeActionModal}
-          title={
-            actionType === "ACTIVATE"
-              ? "Activate Customer Subscription"
-              : "Suspend Customer Subscription"
-          }
+          title="Suspend Customer Subscription"
           size="small"
           closeOnOverlayClick={false}
         >
           <div className="customer-subscription-page__confirm">
             <p>
-              {actionType === "ACTIVATE"
-                ? "Are you sure you want to activate this customer subscription?"
-                : "Are you sure you want to suspend this active customer subscription?"}
+              Are you sure you want to suspend this active customer
+              subscription?
             </p>
 
             <p>
@@ -860,13 +819,6 @@ const CustomerSubscriptionPage = () => {
             <p>
               <strong>Account ID:</strong> {getAccountId(actionSubscription)}
             </p>
-
-            {actionType === "ACTIVATE" && (
-              <p>
-                The subscription will become active according to its billing
-                configuration.
-              </p>
-            )}
 
             {actionType === "SUSPEND" && (
               <p>
@@ -880,16 +832,16 @@ const CustomerSubscriptionPage = () => {
             <Button
               variant="secondary"
               onClick={closeActionModal}
-              disabled={loading?.activate || loading?.suspend}
+              disabled={loading?.suspend}
             >
               Cancel
             </Button>
 
             <Button
-              loading={Boolean(loading?.activate || loading?.suspend)}
+              loading={Boolean(loading?.suspend)}
               onClick={handleLifecycleAction}
             >
-              {actionType === "ACTIVATE" ? "Activate" : "Suspend"}
+              Suspend
             </Button>
           </div>
         </Modal>

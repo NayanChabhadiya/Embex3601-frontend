@@ -356,22 +356,38 @@ F:\EMBEX INTERNATIONAL PVT LTD\WEBSITE\EMBEX3601\EMBEX3601-FRONTEND\SRC
 |   |   \---styles
 |   |           subscription-entitlement.scss
 |   |           
-|   \---subscription-plan
+|   +---subscription-plan
+|   |   +---pages
+|   |   |       AvailableSubscriptionPlansPage.jsx
+|   |   |       SubscriptionPlanPage.jsx
+|   |   |       
+|   |   +---services
+|   |   |       subscription-plan.service.js
+|   |   |       
+|   |   +---store
+|   |   |       subscription-plan.selectors.js
+|   |   |       subscription-plan.slice.js
+|   |   |       subscription-plan.thunks.js
+|   |   |       
+|   |   \---styles
+|   |           available-subscription-plans.scss
+|   |           subscription-plan.scss
+|   |           
+|   \---subscription-request
 |       +---pages
-|       |       AvailableSubscriptionPlansPage.jsx
-|       |       SubscriptionPlanPage.jsx
+|       |       MySubscriptionRequestsPage.jsx
+|       |       SubscriptionRequestManagementPage.jsx
 |       |       
 |       +---services
-|       |       subscription-plan.service.js
+|       |       subscription-request.service.js
 |       |       
 |       +---store
-|       |       subscription-plan.selectors.js
-|       |       subscription-plan.slice.js
-|       |       subscription-plan.thunks.js
+|       |       subscription-request.selectors.js
+|       |       subscription-request.slice.js
+|       |       subscription-request.thunks.js
 |       |       
 |       \---styles
-|               available-subscription-plans.scss
-|               subscription-plan.scss
+|               my-subscription-requests.scss
 |               
 +---router
 |       CustomerRoute.jsx

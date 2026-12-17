@@ -17,11 +17,9 @@ import {
   selectAvailablePlansLoading,
   selectAvailablePlansError,
 } from "../store/subscription-plan.selectors.js";
-
-import {
-  createCustomerSubscription,
-  fetchCustomerSubscriptions,
-} from "../../customer-subscription/store/customer-subscription.thunks.js";
+import { createSubscriptionRequest } from "../../subscription-request/store/subscription-request.thunks.js";
+import { selectActiveAccountId } from "../../active-account/store/active-account.selectors.js";
+import { selectSubscriptionRequestCreateLoading } from "../../subscription-request/store/subscription-request.selectors.js";
 
 const DEFAULT_LIMIT = 10;
 
@@ -90,13 +88,14 @@ const AvailableSubscriptionPlansPage = () => {
   const { showToast } = useToast();
 
   const plans = useSelector(selectAvailableSubscriptionPlans);
+
+  const activeAccountId = useSelector(selectActiveAccountId);
+
   const pagination = useSelector(selectAvailablePlansPagination);
   const loading = useSelector(selectAvailablePlansLoading);
   const error = useSelector(selectAvailablePlansError);
 
-  const requestLoading = useSelector(
-    (state) => state.customerSubscription?.loading?.create ?? false,
-  );
+  const requestLoading = useSelector(selectSubscriptionRequestCreateLoading);
 
   const [page, setPage] = useState(1);
   const [selectedPlan, setSelectedPlan] = useState(null);
@@ -161,11 +160,21 @@ const AvailableSubscriptionPlansPage = () => {
   const handleRequestSubscription = async () => {
     const subscriptionPlanId = selectedPlan?.id ?? selectedPlan?._id;
 
+    if (!activeAccountId) {
+      showToast({
+        type: "error",
+        message:
+          "Please select an active Account before requesting a subscription plan.",
+      });
+      return;
+    }
+
     if (!subscriptionPlanId || requestLoading) return;
 
     try {
       await dispatch(
-        createCustomerSubscription({
+        createSubscriptionRequest({
+          accountId: activeAccountId,
           subscriptionPlanId: String(subscriptionPlanId),
         }),
       ).unwrap();
@@ -177,21 +186,6 @@ const AvailableSubscriptionPlansPage = () => {
         message:
           "Your subscription request has been submitted successfully. It is pending admin approval.",
       });
-
-      // Refresh the customer's subscription records.
-      // A refresh failure must not turn a successful request into a failed one.
-      try {
-        await dispatch(
-          fetchCustomerSubscriptions({
-            page: 1,
-            limit: DEFAULT_LIMIT,
-            sortBy: "createdAt",
-            sortOrder: "desc",
-          }),
-        ).unwrap();
-      } catch {
-        // My Subscriptions page fetches its records again when opened.
-      }
     } catch (requestError) {
       showToast({
         type: "error",
@@ -336,7 +330,11 @@ const AvailableSubscriptionPlansPage = () => {
                     <div className="available-subscription-plans-page__card-actions">
                       <Button
                         type="button"
-                        disabled={requestLoading || !(plan.id ?? plan._id)}
+                        disabled={
+                          requestLoading ||
+                          !activeAccountId ||
+                          !(plan.id ?? plan._id)
+                        }
                         onClick={() => openRequestModal(plan)}
                       >
                         Request This Plan

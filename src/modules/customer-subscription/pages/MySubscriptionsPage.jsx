@@ -15,7 +15,7 @@ import Modal from "../../../components/common/modal/Modal.jsx";
 import Table from "../../../components/common/table/Table.jsx";
 import { useToast } from "../../../components/common/toast/ToastProvider.jsx";
 
-import { selectSelectedAccount } from "../../account/store/account.selectors.js";
+import { selectActiveAccountId } from "../../active-account/store/active-account.selectors.js";
 
 import {
   fetchCustomerSubscriptions,
@@ -116,14 +116,12 @@ const getStatusVariant = (status) => {
     case "ACTIVE":
       return "success";
 
-    case "PENDING":
-      return "warning";
-
     case "SUSPENDED":
       return "danger";
 
     case "EXPIRED":
     case "CANCELLED":
+    case "REPLACED":
       return "neutral";
 
     default:
@@ -148,9 +146,7 @@ const MySubscriptionsPage = () => {
   // Redux State
   // ---------------------------------------------------------------------------
 
-  const selectedAccount = useSelector(selectSelectedAccount);
-
-  const accountId = getAccountId(selectedAccount);
+  const accountId = useSelector(selectActiveAccountId);
 
   const subscriptions = useSelector(
     (state) => state.customerSubscription?.customerSubscriptions ?? [],
@@ -238,8 +234,8 @@ const MySubscriptionsPage = () => {
 
     return {
       total: pagination?.total ?? items.length,
-      pending: items.filter((item) => item.status === "PENDING").length,
       active: items.filter((item) => item.status === "ACTIVE").length,
+      suspended: items.filter((item) => item.status === "SUSPENDED").length,
       expired: items.filter((item) => item.status === "EXPIRED").length,
     };
   }, [accountSubscriptions, pagination]);
@@ -363,7 +359,7 @@ const MySubscriptionsPage = () => {
               View
             </Button>
 
-            {["PENDING", "ACTIVE"].includes(row.status) && (
+            {["ACTIVE", "SUSPENDED"].includes(row.status) && (
               <Button variant="danger" onClick={() => openCancelModal(row)}>
                 Cancel
               </Button>
@@ -401,9 +397,9 @@ const MySubscriptionsPage = () => {
 
             <GridItem>
               <SummaryCard
-                title="Pending"
-                value={accountId ? summary.pending : 0}
-                description="Pending on current page"
+                title="Suspended"
+                value={accountId ? summary.suspended : 0}
+                description="Suspended on current page"
               />
             </GridItem>
 

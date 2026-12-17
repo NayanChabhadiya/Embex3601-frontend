@@ -26,6 +26,8 @@ import SubscriptionPlanPage from "../modules/subscription-plan/pages/Subscriptio
 import AvailableSubscriptionPlansPage from "../modules/subscription-plan/pages/AvailableSubscriptionPlansPage.jsx";
 import PlanFeaturePage from "../modules/plan-feature/pages/PlanFeaturePage.jsx";
 import CustomerSubscriptionPage from "../modules/customer-subscription/pages/CustomerSubscriptionPage.jsx";
+import MySubscriptionRequestsPage from "../modules/subscription-request/pages/MySubscriptionRequestsPage.jsx";
+import SubscriptionRequestManagementPage from "../modules/subscription-request/pages/SubscriptionRequestManagementPage.jsx";
 import MySubscriptionsPage from "../modules/customer-subscription/pages/MySubscriptionsPage.jsx";
 import PermissionPage from "../modules/permission/pages/PermissionPage.jsx";
 
@@ -95,6 +97,10 @@ const router = createBrowserRouter([
                 path: "/my-subscriptions",
                 element: <MySubscriptionsPage />,
               },
+              {
+                path: "/my-subscription-requests",
+                element: <MySubscriptionRequestsPage />,
+              },
             ],
           },
         ],
@@ -130,6 +136,10 @@ const router = createBrowserRouter([
               {
                 path: "/customer-subscriptions",
                 element: <CustomerSubscriptionPage />,
+              },
+              {
+                path: "/subscription-requests",
+                element: <SubscriptionRequestManagementPage />,
               },
             ],
           },
