@@ -118,6 +118,14 @@ export const SIDEBAR_MENU = [
         icon: "customers",
         access: "customer",
       },
+      {
+        key: "role-permissions",
+        type: "item",
+        label: "Role Permissions",
+        path: "/role-permissions",
+        icon: "features",
+        access: "customer",
+      },
     ],
   },
 

@@ -344,6 +344,21 @@ F:\EMBEX INTERNATIONAL PVT LTD\WEBSITE\EMBEX3601\EMBEX3601-FRONTEND\SRC
 |   |   \---styles
 |   |           role.scss
 |   |           
+|   +---role-permission
+|   |   +---pages
+|   |   |       RolePermissionPage.jsx
+|   |   |       
+|   |   +---services
+|   |   |       role-permission.service.js
+|   |   |       
+|   |   +---store
+|   |   |       role-permission.selectors.js
+|   |   |       role-permission.slice.js
+|   |   |       role-permission.thunks.js
+|   |   |       
+|   |   \---styles
+|   |           role-permission.scss
+|   |           
 |   +---subscription-entitlement
 |   |   +---services
 |   |   |       subscription-entitlement.service.js

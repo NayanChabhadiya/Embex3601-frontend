@@ -36,9 +36,6 @@ export const selectPermissionDetailsLoading = (state) =>
 export const selectPermissionUpdateLoading = (state) =>
   selectPermissionState(state)?.loading?.update ?? false;
 
-export const selectPermissionDeleteLoading = (state) =>
-  selectPermissionState(state)?.loading?.delete ?? false;
-
 // -----------------------------------------------------------------------------
 // Errors
 // -----------------------------------------------------------------------------
@@ -57,6 +54,3 @@ export const selectPermissionDetailsError = (state) =>
 
 export const selectPermissionUpdateError = (state) =>
   selectPermissionState(state)?.error?.update ?? null;
-
-export const selectPermissionDeleteError = (state) =>
-  selectPermissionState(state)?.error?.delete ?? null;

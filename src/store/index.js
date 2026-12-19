@@ -19,6 +19,7 @@ import accountMembershipReducer from "../modules/account-membership/store/accoun
 
 import roleReducer from "../modules/role/store/role.slice.js";
 import permissionReducer from "../modules/permission/store/permission.slice.js";
+import rolePermissionReducer from "../modules/role-permission/store/role-permission.slice.js";
 
 const store = configureStore({
   reducer: {
@@ -39,6 +40,7 @@ const store = configureStore({
 
     role: roleReducer,
     permission: permissionReducer,
+    rolePermission: rolePermissionReducer,
   },
 
   middleware: (getDefaultMiddleware) =>

@@ -165,6 +165,30 @@ const API_ENDPOINTS = Object.freeze({
   }),
 
   // ---------------------------------------------------------------------------
+  // Role Permission Module
+  // ---------------------------------------------------------------------------
+
+  ROLE_PERMISSION: Object.freeze({
+    AVAILABLE: (accountId) =>
+      `/accounts/${encodeURIComponent(accountId)}/permissions`,
+
+    BASE: (accountId, roleId) =>
+      `/accounts/${encodeURIComponent(accountId)}/roles/${encodeURIComponent(roleId)}/permissions`,
+
+    LIST: (accountId, roleId) =>
+      `/accounts/${encodeURIComponent(accountId)}/roles/${encodeURIComponent(roleId)}/permissions`,
+
+    ASSIGN: (accountId, roleId) =>
+      `/accounts/${encodeURIComponent(accountId)}/roles/${encodeURIComponent(roleId)}/permissions`,
+
+    UPDATE: (accountId, mappingId) =>
+      `/accounts/${encodeURIComponent(accountId)}/role-permissions/${encodeURIComponent(mappingId)}`,
+
+    REMOVE: (accountId, mappingId) =>
+      `/accounts/${encodeURIComponent(accountId)}/role-permissions/${encodeURIComponent(mappingId)}`,
+  }),
+
+  // ---------------------------------------------------------------------------
   // Account Membership Module
   // ---------------------------------------------------------------------------
 

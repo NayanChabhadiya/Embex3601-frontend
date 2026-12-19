@@ -20,6 +20,7 @@ import TrialConfigurationPage from "../modules/trial-configuration/pages/TrialCo
 
 import AccountPage from "../modules/account/pages/AccountPage.jsx";
 import RolePage from "../modules/role/pages/RolePage.jsx";
+import RolePermissionPage from "../modules/role-permission/pages/RolePermissionPage.jsx";
 import AccountMembershipPage from "../modules/account-membership/pages/AccountMembershipPage.jsx";
 
 import FeaturePage from "../modules/feature/pages/FeaturePage.jsx";
@@ -89,6 +90,10 @@ const router = createBrowserRouter([
               {
                 path: "/roles",
                 element: <RolePage />,
+              },
+              {
+                path: "/role-permissions",
+                element: <RolePermissionPage />,
               },
               {
                 path: "/account-memberships",
