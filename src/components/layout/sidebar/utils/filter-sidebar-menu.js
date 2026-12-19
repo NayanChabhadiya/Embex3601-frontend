@@ -2,6 +2,7 @@ export function filterSidebarMenu(
   menu,
   permissions = [],
   isPlatformAdmin = false,
+  isCustomer = false,
 ) {
   const permissionSet = new Set(permissions);
 
@@ -9,6 +10,10 @@ export function filterSidebarMenu(
     .filter((item) => {
       if (item.access === "platform-admin") {
         return isPlatformAdmin;
+      }
+
+      if (item.access === "customer") {
+        return isCustomer;
       }
 
       if (!item.permission) {
@@ -26,9 +31,10 @@ export function filterSidebarMenu(
         item.children,
         permissions,
         isPlatformAdmin,
+        isCustomer,
       );
 
-      if (item.access === "platform-admin" && children.length === 0) {
+      if (children.length === 0) {
         return null;
       }
 

@@ -65,3 +65,6 @@ export const selectSubscriptionEntitlementLoading = (state) =>
 
 export const selectSubscriptionEntitlementError = (state) =>
   selectSubscriptionEntitlementState(state)?.error ?? null;
+
+export const selectSubscriptionEntitlementType = (state) =>
+  selectSubscriptionEntitlement(state)?.entitlementType ?? null;

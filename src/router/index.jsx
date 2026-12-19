@@ -16,6 +16,7 @@ import CustomerRoute from "./CustomerRoute.jsx";
 import Dashboard from "../dashboard/customer/Dashboard.jsx";
 import ProfilePage from "../modules/profile/ProfilePage.jsx";
 import PlatformAdminProfilePage from "../modules/platform-admin/pages/PlatformAdminProfilePage.jsx";
+import TrialConfigurationPage from "../modules/trial-configuration/pages/TrialConfigurationPage.jsx";
 
 import AccountPage from "../modules/account/pages/AccountPage.jsx";
 import RolePage from "../modules/role/pages/RolePage.jsx";
@@ -124,6 +125,10 @@ const router = createBrowserRouter([
               {
                 path: "/permissions",
                 element: <PermissionPage />,
+              },
+              {
+                path: "/trial-configurations",
+                element: <TrialConfigurationPage />,
               },
               {
                 path: "/subscription-plans",

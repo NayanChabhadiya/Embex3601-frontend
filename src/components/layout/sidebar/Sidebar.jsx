@@ -30,13 +30,15 @@ function Sidebar() {
 
   const isPlatformAdmin = currentUser?.type === AUTH_USER_TYPE.PLATFORM_ADMIN;
 
+  const isCustomer = currentUser?.type === AUTH_USER_TYPE.CUSTOMER;
+
   // ---------------------------------------------------------------------------
   // Filter Sidebar Menu
   // ---------------------------------------------------------------------------
 
   const menuItems = useMemo(
-    () => filterSidebarMenu(SIDEBAR_MENU, [], isPlatformAdmin),
-    [isPlatformAdmin],
+    () => filterSidebarMenu(SIDEBAR_MENU, [], isPlatformAdmin, isCustomer),
+    [isPlatformAdmin, isCustomer],
   );
 
   // ---------------------------------------------------------------------------

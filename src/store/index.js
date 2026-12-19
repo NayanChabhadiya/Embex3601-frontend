@@ -12,6 +12,7 @@ import customerSubscriptionReducer from "../modules/customer-subscription/store/
 import subscriptionRequestReducer from "../modules/subscription-request/store/subscription-request.slice.js";
 import subscriptionEntitlementReducer from "../modules/subscription-entitlement/store/subscription-entitlement.slice.js";
 
+import trialConfigurationReducer from "../modules/trial-configuration/store/trial-configuration.slice.js";
 import accountReducer from "../modules/account/store/account.slice.js";
 import activeAccountReducer from "../modules/active-account/store/active-account.slice.js";
 import accountMembershipReducer from "../modules/account-membership/store/account-membership.slice.js";
@@ -31,6 +32,7 @@ const store = configureStore({
     subscriptionRequest: subscriptionRequestReducer,
     subscriptionEntitlement: subscriptionEntitlementReducer,
 
+    trialConfiguration: trialConfigurationReducer,
     account: accountReducer,
     activeAccount: activeAccountReducer,
     accountMembership: accountMembershipReducer,

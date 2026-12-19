@@ -36,6 +36,11 @@ import {
 
 import { clearSelectedAccount } from "../store/account.slice.js";
 
+import {
+  fetchAccessibleAccounts,
+  selectActiveAccount,
+} from "../../active-account/store/active-account.thunks.js";
+
 // -----------------------------------------------------------------------------
 // Constants
 // -----------------------------------------------------------------------------
@@ -312,16 +317,32 @@ const AccountPage = () => {
           message: "Account updated successfully.",
         });
       } else {
-        await dispatch(
+        const createResponse = await dispatch(
           createAccount({
             ...payload,
             code: form.code.trim().toUpperCase(),
           }),
         ).unwrap();
 
+        // Extract newly created Account
+        const createdAccount = createResponse?.data ?? null;
+
+        const createdAccountId =
+          createdAccount?.id ?? createdAccount?._id ?? null;
+
+        if (!createdAccountId) {
+          throw new Error("Account created, but Account ID was not returned.");
+        }
+
+        // Refresh accessible Accounts
+        await dispatch(fetchAccessibleAccounts()).unwrap();
+
+        // Select newly created Account
+        await dispatch(selectActiveAccount(String(createdAccountId))).unwrap();
+
         showToast({
           type: "success",
-          message: "Account created successfully.",
+          message: "Account created and selected successfully.",
         });
       }
 

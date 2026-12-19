@@ -112,6 +112,24 @@ const API_ENDPOINTS = Object.freeze({
   }),
 
   // ---------------------------------------------------------------------------
+  // Trial Configuration Module
+  // ---------------------------------------------------------------------------
+
+  TRIAL_CONFIGURATION: Object.freeze({
+    BASE: "/trial-configurations",
+    LIST: "/trial-configurations",
+    CREATE: "/trial-configurations",
+
+    ACTIVE: "/trial-configurations/active",
+    DEFAULT: "/trial-configurations/default",
+
+    BY_ID: (configurationId) =>
+      `/trial-configurations/${encodeURIComponent(configurationId)}`,
+
+    SET_DEFAULT: (configurationId) =>
+      `/trial-configurations/${encodeURIComponent(configurationId)}/default`,
+  }),
+  // ---------------------------------------------------------------------------
   // Account Module
   // ---------------------------------------------------------------------------
 

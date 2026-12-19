@@ -45,26 +45,11 @@ function Dashboard() {
   // ---------------------------------------------------------------------------
 
   const columns = [
-    {
-      key: "invoiceNumber",
-      label: "Invoice",
-    },
-    {
-      key: "customer",
-      label: "Customer",
-    },
-    {
-      key: "invoiceDate",
-      label: "Date",
-    },
-    {
-      key: "amount",
-      label: "Amount",
-    },
-    {
-      key: "status",
-      label: "Status",
-    },
+    { key: "invoiceNumber", label: "Invoice" },
+    { key: "customer", label: "Customer" },
+    { key: "invoiceDate", label: "Date" },
+    { key: "amount", label: "Amount" },
+    { key: "status", label: "Status" },
   ];
 
   const [searchValue, setSearchValue] = useState("");
@@ -102,6 +87,34 @@ function Dashboard() {
     });
   };
 
+  const getAccessType = () => {
+    if (entitlement?.entitlementType === "TRIAL") {
+      return "Trial";
+    }
+
+    return subscriptionStatus || "—";
+  };
+
+  const getRemainingDaysCount = (date) => {
+    if (!date) return null;
+
+    const expiryDate = new Date(date);
+
+    if (Number.isNaN(expiryDate.getTime())) return null;
+
+    return Math.ceil(
+      (expiryDate.getTime() - Date.now()) / (1000 * 60 * 60 * 24),
+    );
+  };
+
+  const getRemainingDays = (date) => {
+    const remaining = getRemainingDaysCount(date);
+
+    if (remaining === null) return "—";
+
+    return remaining > 0 ? `${remaining} Days` : "Expired";
+  };
+
   const getFeatureName = (feature) => {
     if (typeof feature === "string") return feature;
 
@@ -119,6 +132,30 @@ function Dashboard() {
       .replace(/([A-Z])/g, " $1")
       .replace(/[_-]/g, " ")
       .replace(/^./, (character) => character.toUpperCase());
+
+  // ---------------------------------------------------------------------------
+  // Trial Expiry State
+  // ---------------------------------------------------------------------------
+
+  const remainingTrialDays = getRemainingDaysCount(endsAt);
+
+  const isTrial = entitlement?.entitlementType === "TRIAL";
+
+  const hasTrialAllocation = Boolean(entitlement?.trialAllocationId);
+
+  const isTrialExpired =
+    hasTrialAllocation &&
+    (denialReason === "TRIAL_EXPIRED" ||
+      (remainingTrialDays !== null && remainingTrialDays <= 0));
+
+  const showTrialWarning =
+    isTrial &&
+    access === "GRANTED" &&
+    remainingTrialDays !== null &&
+    remainingTrialDays > 0 &&
+    remainingTrialDays <= 7;
+
+  const isTrialWarningUrgent = showTrialWarning && remainingTrialDays <= 3;
 
   // ---------------------------------------------------------------------------
   // Render
@@ -164,8 +201,8 @@ function Dashboard() {
 
               <div className="subscription-entitlement__details">
                 <div className="subscription-entitlement__detail">
-                  <span>Subscription Status</span>
-                  <strong>{subscriptionStatus || "—"}</strong>
+                  <span>Access Type</span>
+                  <strong>{getAccessType()}</strong>
                 </div>
 
                 <div className="subscription-entitlement__detail">
@@ -177,13 +214,56 @@ function Dashboard() {
                   <span>End Date</span>
                   <strong>{formatDate(endsAt)}</strong>
                 </div>
+
+                {isTrial && (
+                  <div className="subscription-entitlement__detail">
+                    <span>Remaining Trial Days</span>
+                    <strong>{getRemainingDays(endsAt)}</strong>
+                  </div>
+                )}
               </div>
+
+              {/* Trial Expiry Warning */}
+
+              {showTrialWarning && (
+                <div
+                  className={`subscription-entitlement__trial-warning ${
+                    isTrialWarningUrgent
+                      ? "subscription-entitlement__trial-warning--urgent"
+                      : ""
+                  }`}
+                  role="alert"
+                >
+                  <strong>
+                    {isTrialWarningUrgent
+                      ? "Your Trial is about to expire!"
+                      : "Your Trial is expiring soon."}
+                  </strong>
+
+                  <span>
+                    {remainingTrialDays === 1
+                      ? "Only 1 day remains in your Trial."
+                      : `${remainingTrialDays} days remain in your Trial.`}{" "}
+                    Please contact your administrator for subscription
+                    activation.
+                  </span>
+                </div>
+              )}
+
+              {/* Access Denial */}
 
               {access === "DENIED" && (
                 <div className="subscription-entitlement__denial">
-                  <strong>Subscription Access Unavailable</strong>
+                  <strong>
+                    {isTrialExpired
+                      ? "Your Trial Has Expired"
+                      : "Subscription Access Unavailable"}
+                  </strong>
+
                   <span>
-                    {denialReason || "Subscription access is not available."}
+                    {isTrialExpired
+                      ? "Your Trial period has ended. Subscription access is no longer available."
+                      : denialReason || "Subscription access is not available."}
                   </span>
                 </div>
               )}

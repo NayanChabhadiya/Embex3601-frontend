@@ -11,7 +11,7 @@ import { ACTIVE_ACCOUNT_MESSAGES } from "../constants/active-account.messages.js
 
 const getAccountId = (account) => {
   const id = account?.id ?? account?._id ?? null;
-  return id ? String(id) : null;
+  return id ? String(id).toLowerCase() : null;
 };
 
 export const initializeActiveAccount = createAsyncThunk(

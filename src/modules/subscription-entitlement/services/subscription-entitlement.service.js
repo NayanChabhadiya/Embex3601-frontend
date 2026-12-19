@@ -8,7 +8,11 @@ import API_ENDPOINTS from "../../../services/api/endpoints.js";
 const subscriptionEntitlementService = Object.freeze({
   // Get Current Account Subscription Entitlement
   getCurrentSubscriptionEntitlement: async (accountId) => {
-    if (!accountId || typeof accountId !== "string") {
+    if (
+      !accountId ||
+      typeof accountId !== "string" ||
+      !/^[a-f\d]{24}$/i.test(accountId)
+    ) {
       throw new Error("A valid Account ID is required.");
     }
 

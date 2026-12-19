@@ -25,6 +25,7 @@ import {
 const initialState = {
   accountId: null,
   entitlement: null,
+  requestId: null,
 
   loading: false,
   error: null,
@@ -55,6 +56,7 @@ const subscriptionEntitlementSlice = createSlice({
     clearSubscriptionEntitlement: (state) => {
       state.accountId = null;
       state.entitlement = null;
+      state.requestId = null;
       state.loading = false;
       state.error = null;
     },
@@ -77,6 +79,7 @@ const subscriptionEntitlementSlice = createSlice({
         }
 
         state.accountId = requestedAccountId;
+        state.requestId = action.meta.requestId;
         state.loading = true;
         state.error = null;
       })
@@ -84,11 +87,15 @@ const subscriptionEntitlementSlice = createSlice({
       .addCase(
         fetchCurrentSubscriptionEntitlement.fulfilled,
         (state, action) => {
-          // Ignore stale responses from a previously selected Account.
-          if (state.accountId !== action.meta.arg) {
+          // Ignore stale responses from another Account or older request.
+          if (
+            state.accountId !== action.meta.arg ||
+            state.requestId !== action.meta.requestId
+          ) {
             return;
           }
 
+          state.requestId = null;
           state.loading = false;
           state.entitlement = getResponseData(action.payload);
           state.error = null;
@@ -98,11 +105,15 @@ const subscriptionEntitlementSlice = createSlice({
       .addCase(
         fetchCurrentSubscriptionEntitlement.rejected,
         (state, action) => {
-          // Ignore stale failures from a previously selected Account.
-          if (state.accountId !== action.meta.arg) {
+          // Ignore stale failures from another Account or older request.
+          if (
+            state.accountId !== action.meta.arg ||
+            state.requestId !== action.meta.requestId
+          ) {
             return;
           }
 
+          state.requestId = null;
           state.loading = false;
           state.entitlement = null;
           state.error = getErrorMessage(action.payload);

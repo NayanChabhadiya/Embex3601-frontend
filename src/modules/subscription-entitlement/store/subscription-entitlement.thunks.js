@@ -11,7 +11,11 @@ export const fetchCurrentSubscriptionEntitlement = createAsyncThunk(
   "subscriptionEntitlement/fetchCurrentSubscriptionEntitlement",
   async (accountId, { rejectWithValue }) => {
     try {
-      if (!accountId || typeof accountId !== "string") {
+      if (
+        !accountId ||
+        typeof accountId !== "string" ||
+        !/^[a-f\d]{24}$/i.test(accountId)
+      ) {
         return rejectWithValue({
           message: "A valid Account ID is required.",
         });
@@ -22,7 +26,7 @@ export const fetchCurrentSubscriptionEntitlement = createAsyncThunk(
       );
     } catch (error) {
       return rejectWithValue(
-        error.response?.data || {
+        error?.response?.data || {
           message: "Failed to fetch subscription entitlements.",
         },
       );

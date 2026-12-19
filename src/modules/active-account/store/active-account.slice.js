@@ -27,6 +27,7 @@ import {
 const initialState = {
   accounts: [],
   totalAccounts: 0,
+  selectionRequestId: null,
 
   activeAccount: null,
   activeAccountId: null,
@@ -45,7 +46,7 @@ const initialState = {
 
 const getAccountId = (account) => {
   const id = account?.id ?? account?._id ?? null;
-  return id ? String(id) : null;
+  return id ? String(id).toLowerCase() : null;
 };
 
 // -----------------------------------------------------------------------------
@@ -58,6 +59,7 @@ const activeAccountSlice = createSlice({
 
   reducers: {
     clearActiveAccount: (state) => {
+      state.selectionRequestId = null;
       state.activeAccount = null;
       state.activeAccountId = null;
 
@@ -138,7 +140,9 @@ const activeAccountSlice = createSlice({
       // Select Active Account
       // -----------------------------------------------------------------------
 
-      .addCase(selectActiveAccount.pending, (state) => {
+      .addCase(selectActiveAccount.pending, (state, action) => {
+        state.selectionRequestId = action.meta.requestId;
+
         if (!state.initializing) {
           state.loading = true;
         }
@@ -147,12 +151,21 @@ const activeAccountSlice = createSlice({
       })
 
       .addCase(selectActiveAccount.fulfilled, (state, action) => {
+        if (state.selectionRequestId !== action.meta.requestId) {
+          return;
+        }
+
+        state.selectionRequestId = null;
         const account = action.payload;
         const accountId = getAccountId(account);
 
         if (!accountId) {
           state.error = ACTIVE_ACCOUNT_MESSAGES.ACCOUNT_NOT_FOUND;
-          state.loading = false;
+
+          if (!state.initializing) {
+            state.loading = false;
+          }
+
           return;
         }
 
@@ -169,6 +182,11 @@ const activeAccountSlice = createSlice({
       })
 
       .addCase(selectActiveAccount.rejected, (state, action) => {
+        if (state.selectionRequestId !== action.meta.requestId) {
+          return;
+        }
+
+        state.selectionRequestId = null;
         if (!state.initializing) {
           state.loading = false;
         }
@@ -184,6 +202,7 @@ const activeAccountSlice = createSlice({
 
       .addCase(initializeActiveAccount.pending, (state) => {
         state.initializing = true;
+        state.selectionRequestId = null;
         state.status = ACTIVE_ACCOUNT_STATUS.LOADING;
         state.loading = true;
         state.error = null;

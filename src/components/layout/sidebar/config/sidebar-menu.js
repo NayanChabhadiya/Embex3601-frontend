@@ -30,6 +30,14 @@ export const SIDEBAR_MENU = [
         access: "platform-admin",
       },
       {
+        key: "trial-configurations",
+        type: "item",
+        label: "Trial Configurations",
+        path: "/trial-configurations",
+        icon: "subscription-plans",
+        access: "platform-admin",
+      },
+      {
         key: "subscription-plans",
         type: "item",
         label: "Subscription Plans",
@@ -117,6 +125,7 @@ export const SIDEBAR_MENU = [
     key: "masters",
     type: "group",
     label: "Masters",
+    access: "customer",
     children: [
       {
         key: "accounts",
@@ -124,6 +133,7 @@ export const SIDEBAR_MENU = [
         label: "Accounts",
         path: "/accounts",
         icon: "accounts",
+        access: "customer",
       },
       {
         key: "available-subscription-plans",
@@ -131,6 +141,7 @@ export const SIDEBAR_MENU = [
         label: "Available Subscription Plans",
         path: "/available-subscription-plans",
         icon: "subscription-plans",
+        access: "customer",
       },
     ],
   },

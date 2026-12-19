@@ -1,4 +1,3 @@
-
 import { createAsyncThunk } from "@reduxjs/toolkit";
 
 import activeAccountService from "../services/active-account.service.js";
@@ -9,10 +8,7 @@ import { ACTIVE_ACCOUNT_MESSAGES } from "../constants/active-account.messages.js
 // -----------------------------------------------------------------------------
 
 const getErrorPayload = (error, fallbackMessage) => ({
-  message:
-    error?.response?.data?.message ||
-    error?.message ||
-    fallbackMessage,
+  message: error?.response?.data?.message || error?.message || fallbackMessage,
   errorCode: error?.response?.data?.errorCode || "REQUEST_FAILED",
 });
 
@@ -24,7 +20,7 @@ const getResponseData = (payload) => payload?.data ?? null;
 
 const getAccountId = (account) => {
   const id = account?.id ?? account?._id ?? null;
-  return id ? String(id) : null;
+  return id ? String(id).toLowerCase() : null;
 };
 
 // -----------------------------------------------------------------------------
@@ -56,10 +52,7 @@ export const fetchAccessibleAccounts = createAsyncThunk(
       };
     } catch (error) {
       return rejectWithValue(
-        getErrorPayload(
-          error,
-          ACTIVE_ACCOUNT_MESSAGES.ACCOUNT_LOADING_FAILED,
-        ),
+        getErrorPayload(error, ACTIVE_ACCOUNT_MESSAGES.ACCOUNT_LOADING_FAILED),
       );
     }
   },
@@ -84,10 +77,12 @@ export const selectActiveAccount = createAsyncThunk(
         });
       }
 
+      const normalizedAccountId = accountId.toLowerCase();
+
       const accounts = getState().activeAccount?.accounts ?? [];
 
       const accessibleAccount = accounts.find(
-        (account) => getAccountId(account) === accountId,
+        (account) => getAccountId(account) === normalizedAccountId,
       );
 
       if (!accessibleAccount) {
@@ -98,10 +93,11 @@ export const selectActiveAccount = createAsyncThunk(
       }
 
       // Verify Account access again through the backend.
-      const response = await activeAccountService.getAccountById(accountId);
+      const response =
+        await activeAccountService.getAccountById(normalizedAccountId);
       const account = getResponseData(response);
 
-      if (!account || getAccountId(account) !== accountId) {
+      if (!account || getAccountId(account) !== normalizedAccountId) {
         return rejectWithValue({
           message: ACTIVE_ACCOUNT_MESSAGES.ACCOUNT_NOT_FOUND,
           errorCode: "ACCOUNT_NOT_FOUND",

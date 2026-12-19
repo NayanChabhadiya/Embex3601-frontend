@@ -5,7 +5,12 @@ import { refreshAuthToken } from "../store/auth.thunks.js";
 import { selectIsAuthenticated } from "../store/auth.selectors.js";
 
 import { initializeActiveAccount } from "../../../active-account/store/active-account.bootstrap.js";
-import { selectActiveAccountId } from "../../../active-account/store/active-account.selectors.js";
+import {
+  selectActiveAccountId,
+  selectActiveAccountState,
+} from "../../../active-account/store/active-account.selectors.js";
+
+import { ACTIVE_ACCOUNT_STATUS } from "../../../active-account/constants/active-account.constants.js";
 
 import { fetchCurrentSubscriptionEntitlement } from "../../../subscription-entitlement/store/subscription-entitlement.thunks.js";
 
@@ -16,6 +21,9 @@ function AuthBootstrap({ children }) {
 
   const isAuthenticated = useSelector(selectIsAuthenticated);
   const activeAccountId = useSelector(selectActiveAccountId);
+  const activeAccountState = useSelector(selectActiveAccountState);
+
+  const isActiveAccountInitializing = activeAccountState?.initializing ?? false;
 
   const [isBootstrapping, setIsBootstrapping] = useState(true);
 
@@ -57,10 +65,27 @@ function AuthBootstrap({ children }) {
   // ---------------------------------------------------------------------------
 
   useEffect(() => {
-    if (!isAuthenticated || !activeAccountId) return;
+    if (
+      isBootstrapping ||
+      !isAuthenticated ||
+      isActiveAccountInitializing ||
+      activeAccountState?.status !== ACTIVE_ACCOUNT_STATUS.SUCCEEDED ||
+      activeAccountState?.selectionRequestId ||
+      !activeAccountId
+    ) {
+      return;
+    }
 
     dispatch(fetchCurrentSubscriptionEntitlement(activeAccountId));
-  }, [dispatch, isAuthenticated, activeAccountId]);
+  }, [
+    dispatch,
+    isBootstrapping,
+    isAuthenticated,
+    isActiveAccountInitializing,
+    activeAccountState?.status,
+    activeAccountState?.selectionRequestId,
+    activeAccountId,
+  ]);
 
   // ---------------------------------------------------------------------------
   // Bootstrap Loading Screen
