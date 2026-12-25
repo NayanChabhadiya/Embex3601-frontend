@@ -2,9 +2,9 @@ import { createBrowserRouter } from "react-router-dom";
 
 import AppLayout from "../components/layout/AppLayout.jsx";
 
-import Register from "../modules/identity/auth/pages/register/Register.jsx";
-import VerifyEmail from "../modules/identity/auth/pages/verify-email/VerifyEmail.jsx";
-import Login from "../modules/identity/auth/pages/login/Login.jsx";
+import Register from "../modules/auth/pages/register/Register.jsx";
+import VerifyEmail from "../modules/auth/pages/verify-email/VerifyEmail.jsx";
+import Login from "../modules/auth/pages/login/Login.jsx";
 
 import { NotFound } from "../modules/public/pages/not-found";
 
@@ -15,6 +15,7 @@ import CustomerRoute from "./CustomerRoute.jsx";
 
 import Dashboard from "../dashboard/customer/Dashboard.jsx";
 import ProfilePage from "../modules/profile/ProfilePage.jsx";
+import AccountsPage from "../modules/account/pages/AccountsPage.jsx";
 import PlatformAdminProfilePage from "../modules/platform-admin/pages/PlatformAdminProfilePage.jsx";
 
 const router = createBrowserRouter([
@@ -62,7 +63,12 @@ const router = createBrowserRouter([
         children: [
           {
             element: <AppLayout />,
-            children: [],
+            children: [
+              {
+                path: "/accounts",
+                element: <AccountsPage />,
+              },
+            ],
           },
         ],
       },

@@ -2,9 +2,9 @@ import { useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
 
-import Input from "../../../../../components/common/form/input/Input";
-import Button from "../../../../../components/common/button/Button";
-import { useToast } from "../../../../../components/common/toast/ToastProvider.jsx";
+import Input from "../../../../components/common/form/input/Input";
+import Button from "../../../../components/common/button/Button";
+import { useToast } from "../../../../components/common/toast/ToastProvider.jsx";
 
 import { registerUser } from "../../store/auth.thunks.js";
 import {

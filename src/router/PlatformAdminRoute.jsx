@@ -4,9 +4,9 @@ import { useSelector } from "react-redux";
 import {
   selectCurrentUser,
   selectIsAuthenticated,
-} from "../modules/identity/auth/store/auth.selectors.js";
+} from "../modules/auth/store/auth.selectors.js";
 
-import { AUTH_USER_TYPE } from "../modules/identity/auth/constants/auth.constants.js";
+import { AUTH_USER_TYPE } from "../modules/auth/constants/auth.constants.js";
 
 function PlatformAdminRoute() {
   const location = useLocation();

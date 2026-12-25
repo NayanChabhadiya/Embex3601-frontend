@@ -20,6 +20,18 @@ const API_ENDPOINTS = Object.freeze({
   PLATFORM_ADMIN: Object.freeze({
     PROFILE: "/platform-admin/me",
   }),
+
+  // ---------------------------------------------------------------------------
+  // Account Module
+  // ---------------------------------------------------------------------------
+
+  ACCOUNT: Object.freeze({
+    CREATE: "/accounts",
+    MY_ACCOUNTS: "/accounts",
+    BY_ID: (accountId) => `/accounts/${accountId}`,
+    UPDATE: (accountId) => `/accounts/${accountId}`,
+    CLOSE: (accountId) => `/accounts/${accountId}/close`,
+  }),
 });
 
 export default API_ENDPOINTS;

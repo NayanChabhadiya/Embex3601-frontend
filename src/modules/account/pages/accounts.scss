@@ -1,0 +1,154 @@
+.accounts-page {
+  &__summary-grid {
+    width: 100%;
+  }
+
+  // ---------------------------------------------------------------------------
+  // Filter Modal
+  // ---------------------------------------------------------------------------
+
+  &__filter-form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  // ---------------------------------------------------------------------------
+  // Account Overview Modal
+  // ---------------------------------------------------------------------------
+
+  &__overview {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  &__overview-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 18px;
+    background: var(--color-background-secondary, #f8fafc);
+    border: 1px solid var(--color-border, #e5e7eb);
+    border-radius: 10px;
+
+    > .badge {
+      margin-left: auto;
+    }
+  }
+
+  &__overview-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+    border-radius: 12px;
+    background: var(--color-primary-light, #eaf0ff);
+    color: var(--color-primary, #2563eb);
+    font-size: 20px;
+    font-weight: 700;
+  }
+
+  &__overview-heading {
+    min-width: 0;
+
+    h3 {
+      margin: 0 0 5px;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--color-text-primary, #111827);
+      overflow-wrap: anywhere;
+    }
+
+    p {
+      margin: 0;
+      font-size: 12px;
+      color: var(--color-text-secondary, #6b7280);
+    }
+  }
+
+  &__overview-section {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+
+    h4 {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 650;
+      color: var(--color-text-primary, #1f2937);
+    }
+  }
+
+  &__overview-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  &__overview-item {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+    padding: 14px;
+    border: 1px solid var(--color-border, #e5e7eb);
+    border-radius: 9px;
+    background: var(--color-surface, #ffffff);
+
+    span {
+      color: var(--color-text-secondary, #6b7280);
+      font-size: 12px;
+      font-weight: 500;
+    }
+
+    strong {
+      color: var(--color-text-primary, #1f2937);
+      font-size: 13px;
+      font-weight: 600;
+      overflow-wrap: anywhere;
+    }
+
+    &--full {
+      grid-column: 1 / -1;
+    }
+  }
+
+  &__overview-id {
+    font-size: 11px !important;
+    font-family: monospace;
+    font-weight: 500 !important;
+  }
+}
+
+// -----------------------------------------------------------------------------
+// Responsive
+// -----------------------------------------------------------------------------
+
+@media (max-width: 600px) {
+  .accounts-page {
+    &__overview {
+      gap: 18px;
+    }
+
+    &__overview-grid {
+      grid-template-columns: 1fr;
+    }
+
+    &__overview-item--full {
+      grid-column: auto;
+    }
+
+    &__overview-header {
+      flex-wrap: wrap;
+      padding: 14px;
+    }
+
+    &__overview-icon {
+      width: 42px;
+      height: 42px;
+    }
+  }
+}

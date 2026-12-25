@@ -1,10 +1,10 @@
 import { useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 
-import Checkbox from "../../../../../components/common/form/checkbox/Checkbox.jsx";
-import { Input } from "../../../../../components/common/index.js";
-import Button from "../../../../../components/common/button/Button.jsx";
-import { useToast } from "../../../../../components/common/toast/ToastProvider.jsx";
+import Checkbox from "../../../../components/common/form/checkbox/Checkbox.jsx";
+import { Input } from "../../../../components/common/index.js";
+import Button from "../../../../components/common/button/Button.jsx";
+import { useToast } from "../../../../components/common/toast/ToastProvider.jsx";
 
 import { loginUser } from "../../store/auth.thunks.js";
 import { selectLoginLoading } from "../../store/auth.selectors.js";

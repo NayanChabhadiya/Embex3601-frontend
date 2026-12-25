@@ -9,9 +9,9 @@ import Badge from "../../common/badge/Badge.jsx";
 import {
   logoutUser,
   logoutAllSessions,
-} from "../../../modules/identity/auth/store/auth.thunks.js";
+} from "../../../modules/auth/store/auth.thunks.js";
 
-import { selectCurrentUser } from "../../../modules/identity/auth/store/auth.selectors.js";
+import { selectCurrentUser } from "../../../modules/auth/store/auth.selectors.js";
 
 function Header() {
   const navigate = useNavigate();

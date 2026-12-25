@@ -161,143 +161,48 @@ F:\EMBEX INTERNATIONAL PVT LTD\WEBSITE\EMBEX3601\EMBEX3601-FRONTEND\SRC
 +---modules
 |   +---account
 |   |   +---pages
-|   |   |       AccountPage.jsx
+|   |   |       accounts.scss
+|   |   |       AccountsPage.jsx
 |   |   |       
 |   |   +---services
 |   |   |       account.service.js
 |   |   |       
-|   |   +---store
-|   |   |       account.selectors.js
-|   |   |       account.slice.js
-|   |   |       account.thunks.js
-|   |   |       
-|   |   \---styles
-|   |           account.scss
-|   |           
-|   +---account-membership
-|   |   +---pages
-|   |   |       AccountMembershipPage.jsx
-|   |   |       
-|   |   +---services
-|   |   |       account-membership.service.js
-|   |   |       
-|   |   +---store
-|   |   |       account-membership.selectors.js
-|   |   |       account-membership.slice.js
-|   |   |       account-membership.thunks.js
-|   |   |       
-|   |   \---styles
-|   |           account-membership.scss
-|   |           
-|   +---active-account
-|   |   +---constants
-|   |   |       active-account.constants.js
-|   |   |       active-account.fields.js
-|   |   |       active-account.messages.js
-|   |   |       
-|   |   +---services
-|   |   |       active-account.service.js
-|   |   |       
 |   |   \---store
-|   |           active-account.bootstrap.js
-|   |           active-account.selectors.js
-|   |           active-account.slice.js
-|   |           active-account.thunks.js
+|   |           account.selectors.js
+|   |           account.slice.js
+|   |           account.thunks.js
 |   |           
-|   +---customer-subscription
-|   |   +---pages
-|   |   |       CustomerSubscriptionPage.jsx
-|   |   |       MySubscriptionsPage.jsx
+|   +---auth
+|   |   +---components
+|   |   |       AuthBootstrap.jsx
 |   |   |       
+|   |   +---constants
+|   |   |       auth.constants.js
+|   |   |       auth.messages.js
+|   |   |       
+|   |   +---pages
+|   |   |   +---login
+|   |   |   |       Login.jsx
+|   |   |   |       login.scss
+|   |   |   |       
+|   |   |   +---register
+|   |   |   |       Register.jsx
+|   |   |   |       register.scss
+|   |   |   |       
+|   |   |   \---verify-email
+|   |   |           verify-email.scss
+|   |   |           VerifyEmail.jsx
+|   |   |           
 |   |   +---services
-|   |   |       customer-subscription.service.js
+|   |   |       auth.service.js
 |   |   |       
 |   |   +---store
-|   |   |       customer-subscription.selectors.js
-|   |   |       customer-subscription.slice.js
-|   |   |       customer-subscription.thunks.js
+|   |   |       auth.selectors.js
+|   |   |       auth.slice.js
+|   |   |       auth.thunks.js
 |   |   |       
-|   |   \---styles
-|   |           customer-subscription.scss
-|   |           my-subscriptions.scss
-|   |           
-|   +---feature
-|   |   +---pages
-|   |   |       FeaturePage.jsx
-|   |   |       
-|   |   +---services
-|   |   |       feature.service.js
-|   |   |       
-|   |   +---store
-|   |   |       feature.selectors.js
-|   |   |       feature.slice.js
-|   |   |       feature.thunks.js
-|   |   |       
-|   |   \---styles
-|   |           feature.scss
-|   |           
-|   +---identity
-|   |   \---auth
-|   |       +---components
-|   |       |       AuthBootstrap.jsx
-|   |       |       
-|   |       +---constants
-|   |       |       auth.constants.js
-|   |       |       auth.messages.js
-|   |       |       
-|   |       +---pages
-|   |       |   +---login
-|   |       |   |       Login.jsx
-|   |       |   |       login.scss
-|   |       |   |       
-|   |       |   +---register
-|   |       |   |       Register.jsx
-|   |       |   |       register.scss
-|   |       |   |       
-|   |       |   \---verify-email
-|   |       |           verify-email.scss
-|   |       |           VerifyEmail.jsx
-|   |       |           
-|   |       +---services
-|   |       |       auth.service.js
-|   |       |       
-|   |       +---store
-|   |       |       auth.selectors.js
-|   |       |       auth.slice.js
-|   |       |       auth.thunks.js
-|   |       |       
-|   |       \---validations
-|   |               auth.validation.js
-|   |               
-|   +---permission
-|   |   +---pages
-|   |   |       PermissionPage.jsx
-|   |   |       
-|   |   +---services
-|   |   |       permission.service.js
-|   |   |       
-|   |   +---store
-|   |   |       permission.selectors.js
-|   |   |       permission.slice.js
-|   |   |       permission.thunks.js
-|   |   |       
-|   |   \---styles
-|   |           permission.scss
-|   |           
-|   +---plan-feature
-|   |   +---pages
-|   |   |       PlanFeaturePage.jsx
-|   |   |       
-|   |   +---services
-|   |   |       plan-feature.service.js
-|   |   |       
-|   |   +---store
-|   |   |       plan-feature.selectors.js
-|   |   |       plan-feature.slice.js
-|   |   |       plan-feature.thunks.js
-|   |   |       
-|   |   \---styles
-|   |           plan-feature.scss
+|   |   \---validations
+|   |           auth.validation.js
 |   |           
 |   +---platform-admin
 |   |   +---pages
@@ -323,103 +228,12 @@ F:\EMBEX INTERNATIONAL PVT LTD\WEBSITE\EMBEX3601\EMBEX3601-FRONTEND\SRC
 |   |           profile.slice.js
 |   |           profile.thunks.js
 |   |           
-|   +---public
-|   |   \---pages
-|   |       \---not-found
-|   |               index.js
-|   |               NotFound.jsx
-|   |               
-|   +---role
-|   |   +---pages
-|   |   |       RolePage.jsx
-|   |   |       
-|   |   +---services
-|   |   |       role.service.js
-|   |   |       
-|   |   +---store
-|   |   |       role.selectors.js
-|   |   |       role.slice.js
-|   |   |       role.thunks.js
-|   |   |       
-|   |   \---styles
-|   |           role.scss
-|   |           
-|   +---role-permission
-|   |   +---pages
-|   |   |       RolePermissionPage.jsx
-|   |   |       
-|   |   +---services
-|   |   |       role-permission.service.js
-|   |   |       
-|   |   +---store
-|   |   |       role-permission.selectors.js
-|   |   |       role-permission.slice.js
-|   |   |       role-permission.thunks.js
-|   |   |       
-|   |   \---styles
-|   |           role-permission.scss
-|   |           
-|   +---subscription-entitlement
-|   |   +---services
-|   |   |       subscription-entitlement.service.js
-|   |   |       
-|   |   +---store
-|   |   |       subscription-entitlement.selectors.js
-|   |   |       subscription-entitlement.slice.js
-|   |   |       subscription-entitlement.thunks.js
-|   |   |       
-|   |   \---styles
-|   |           subscription-entitlement.scss
-|   |           
-|   +---subscription-plan
-|   |   +---pages
-|   |   |       AvailableSubscriptionPlansPage.jsx
-|   |   |       SubscriptionPlanPage.jsx
-|   |   |       
-|   |   +---services
-|   |   |       subscription-plan.service.js
-|   |   |       
-|   |   +---store
-|   |   |       subscription-plan.selectors.js
-|   |   |       subscription-plan.slice.js
-|   |   |       subscription-plan.thunks.js
-|   |   |       
-|   |   \---styles
-|   |           available-subscription-plans.scss
-|   |           subscription-plan.scss
-|   |           
-|   +---subscription-request
-|   |   +---pages
-|   |   |       MySubscriptionRequestsPage.jsx
-|   |   |       SubscriptionRequestManagementPage.jsx
-|   |   |       
-|   |   +---services
-|   |   |       subscription-request.service.js
-|   |   |       
-|   |   +---store
-|   |   |       subscription-request.selectors.js
-|   |   |       subscription-request.slice.js
-|   |   |       subscription-request.thunks.js
-|   |   |       
-|   |   \---styles
-|   |           my-subscription-requests.scss
-|   |           subscription-request-management.scss
-|   |           
-|   \---trial-configuration
-|       +---pages
-|       |       TrialConfigurationPage.jsx
-|       |       
-|       +---services
-|       |       trial-configuration.service.js
-|       |       
-|       +---store
-|       |       trial-configuration.selectors.js
-|       |       trial-configuration.slice.js
-|       |       trial-configuration.thunks.js
-|       |       
-|       \---styles
-|               trial-configuration.scss
-|               
+|   \---public
+|       \---pages
+|           \---not-found
+|                   index.js
+|                   NotFound.jsx
+|                   
 +---router
 |       CustomerRoute.jsx
 |       index.jsx

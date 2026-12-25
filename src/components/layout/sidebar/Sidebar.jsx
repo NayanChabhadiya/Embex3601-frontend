@@ -12,8 +12,8 @@ import { SIDEBAR_MENU } from "./config/sidebar-menu";
 import { isSidebarSectionActive } from "./utils/is-sidebar-section-active";
 import { filterSidebarMenu } from "./utils/filter-sidebar-menu";
 
-import { selectCurrentUser } from "../../../modules/identity/auth/store/auth.selectors.js";
-import { AUTH_USER_TYPE } from "../../../modules/identity/auth/constants/auth.constants.js";
+import { selectCurrentUser } from "../../../modules/auth/store/auth.selectors.js";
+import { AUTH_USER_TYPE } from "../../../modules/auth/constants/auth.constants.js";
 
 function Sidebar() {
   const location = useLocation();

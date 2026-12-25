@@ -1,7 +1,7 @@
 import { Navigate, Outlet, useLocation } from "react-router-dom";
 import { useSelector } from "react-redux";
 
-import { selectIsAuthenticated } from "../modules/identity/auth/store/auth.selectors.js";
+import { selectIsAuthenticated } from "../modules/auth/store/auth.selectors.js";
 
 function ProtectedRoutes() {
   const location = useLocation();
