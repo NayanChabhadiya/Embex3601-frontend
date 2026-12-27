@@ -172,6 +172,19 @@ F:\EMBEX INTERNATIONAL PVT LTD\WEBSITE\EMBEX3601\EMBEX3601-FRONTEND\SRC
 |   |           account.slice.js
 |   |           account.thunks.js
 |   |           
+|   +---account-membership
+|   |   +---pages
+|   |   |       account-membership.scss
+|   |   |       AccountMembershipPage.jsx
+|   |   |       
+|   |   +---services
+|   |   |       account-membership.service.js
+|   |   |       
+|   |   \---store
+|   |           account-membership.selectors.js
+|   |           account-membership.slice.js
+|   |           account-membership.thunks.js
+|   |           
 |   +---auth
 |   |   +---components
 |   |   |       AuthBootstrap.jsx

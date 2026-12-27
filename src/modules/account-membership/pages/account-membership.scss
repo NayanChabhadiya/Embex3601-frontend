@@ -1,0 +1,176 @@
+.account-membership-page {
+  width: 100%;
+
+  // ---------------------------------------------------------------------------
+  // Filter Modal
+  // ---------------------------------------------------------------------------
+
+  &__filter-form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  // ---------------------------------------------------------------------------
+  // Member Information
+  // ---------------------------------------------------------------------------
+
+  &__member {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
+
+    strong {
+      color: var(--color-text-primary, #111827);
+      font-size: 13px;
+      font-weight: 600;
+      overflow-wrap: anywhere;
+    }
+
+    span {
+      color: var(--color-text-secondary, #6b7280);
+      font-size: 12px;
+      overflow-wrap: anywhere;
+    }
+  }
+
+  // ---------------------------------------------------------------------------
+  // Table Actions
+  // ---------------------------------------------------------------------------
+
+  &__row-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  // ---------------------------------------------------------------------------
+  // Form
+  // ---------------------------------------------------------------------------
+
+  &__form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  &__lookup {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+
+    > :first-child {
+      flex: 1;
+      min-width: 0;
+    }
+
+    > :last-child {
+      flex-shrink: 0;
+    }
+  }
+
+  &__customer-result {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    padding: 14px;
+    background: var(--color-background-secondary, #f8fafc);
+    border: 1px solid var(--color-border, #e5e7eb);
+    border-radius: 9px;
+
+    .badge {
+      align-self: flex-start;
+    }
+
+    strong {
+      color: var(--color-text-primary, #111827);
+      font-size: 14px;
+      font-weight: 600;
+      overflow-wrap: anywhere;
+    }
+
+    span {
+      color: var(--color-text-secondary, #6b7280);
+      font-size: 12px;
+      overflow-wrap: anywhere;
+    }
+  }
+
+  &__hint {
+    margin: 0;
+    color: var(--color-text-secondary, #6b7280);
+    font-size: 12px;
+  }
+
+  &__form-error {
+    margin: 0;
+    color: var(--color-danger, #dc2626);
+    font-size: 13px;
+  }
+
+  // ---------------------------------------------------------------------------
+  // Confirmation
+  // ---------------------------------------------------------------------------
+
+  &__confirmation {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+
+    p {
+      margin: 0;
+      color: var(--color-text-secondary, #6b7280);
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    strong {
+      color: var(--color-text-primary, #111827);
+      font-size: 14px;
+      overflow-wrap: anywhere;
+    }
+  }
+
+  // ---------------------------------------------------------------------------
+  // Error
+  // ---------------------------------------------------------------------------
+
+  &__error {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+
+    p {
+      margin: 0;
+      color: var(--color-danger, #dc2626);
+      font-size: 13px;
+    }
+  }
+}
+
+// -----------------------------------------------------------------------------
+// Responsive
+// -----------------------------------------------------------------------------
+
+@media (max-width: 768px) {
+  .account-membership-page {
+    &__row-actions {
+      justify-content: flex-start;
+    }
+  }
+}
+
+@media (max-width: 600px) {
+  .account-membership-page {
+    &__lookup {
+      flex-direction: column;
+
+      > * {
+        width: 100%;
+      }
+    }
+  }
+}

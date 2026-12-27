@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 
 import {
@@ -77,6 +78,7 @@ const formatDate = (date) => (date ? new Date(date).toLocaleDateString() : "-");
 
 const AccountsPage = () => {
   const dispatch = useDispatch();
+  const navigate = useNavigate();
   const { showToast } = useToast();
 
   // ---------------------------------------------------------------------------
@@ -102,6 +104,7 @@ const AccountsPage = () => {
 
   const [modalType, setModalType] = useState(null);
   const [selectedAccount, setSelectedAccount] = useState(null);
+  const [detailLoading, setDetailLoading] = useState(false);
 
   const [formData, setFormData] = useState({
     name: "",
@@ -244,10 +247,30 @@ const AccountsPage = () => {
     setModalType("create");
   };
 
-  const openViewModal = (account) => {
+  const openViewModal = async (account) => {
     setSelectedAccount(account);
     setFormError(null);
     setModalType("view");
+    setDetailLoading(true);
+
+    try {
+      const response = await dispatch(getAccountById(account._id)).unwrap();
+
+      const accountDetails = getAccountFromResponse(response);
+
+      if (!accountDetails?._id) {
+        throw new Error("Invalid Account details received from server.");
+      }
+
+      setSelectedAccount(accountDetails);
+    } catch (requestError) {
+      showToast({
+        type: "error",
+        message: getErrorMessage(requestError),
+      });
+    } finally {
+      setDetailLoading(false);
+    }
   };
 
   const openEditModal = (account) => {
@@ -328,6 +351,8 @@ const AccountsPage = () => {
         });
       }
 
+      await dispatch(getMyAccounts()).unwrap();
+
       setCurrentPage(1);
       resetModal();
     } catch (requestError) {
@@ -372,6 +397,8 @@ const AccountsPage = () => {
         message: "Account closed successfully.",
       });
 
+      await dispatch(getMyAccounts()).unwrap();
+
       resetModal();
     } catch (requestError) {
       showToast({
@@ -403,7 +430,7 @@ const AccountsPage = () => {
 
   // ---------------------------------------------------------------------------
   // Table Columns
-  // ---------------------------------------------------------------------------
+  // -----------------------------------------------------------------------------
 
   const columns = [
     {
@@ -435,28 +462,54 @@ const AccountsPage = () => {
       key: "actions",
       label: "Actions",
       align: "right",
-      render: (account) => (
-        <div className="accounts-page__row-actions">
-          <Button variant="secondary" onClick={() => openViewModal(account)}>
-            View
-          </Button>
+      render: (account) => {
+        const access = account.access || {};
+        const isActive = account.status === "ACTIVE";
 
-          {account.status !== "CLOSED" && (
-            <>
+        const hasAnyAction =
+          access.canRead ||
+          (isActive &&
+            (access.canManageMembers || access.canUpdate || access.canDelete));
+
+        return (
+          <div className="accounts-page__row-actions">
+            {access.canRead && (
+              <Button
+                variant="secondary"
+                onClick={() => openViewModal(account)}
+              >
+                View
+              </Button>
+            )}
+
+            {isActive && access.canManageMembers && (
+              <Button
+                variant="secondary"
+                onClick={() => navigate(`/accounts/${account._id}/memberships`)}
+              >
+                Manage Members
+              </Button>
+            )}
+
+            {isActive && access.canUpdate && (
               <Button
                 variant="secondary"
                 onClick={() => openEditModal(account)}
               >
                 Edit
               </Button>
+            )}
 
+            {isActive && access.canDelete && (
               <Button variant="danger" onClick={() => openCloseModal(account)}>
                 Close
               </Button>
-            </>
-          )}
-        </div>
-      ),
+            )}
+
+            {!hasAnyAction && <span>-</span>}
+          </div>
+        );
+      },
     },
   ];
 
@@ -650,7 +703,9 @@ const AccountsPage = () => {
           </Button>
         }
       >
-        {selectedAccount && (
+        {detailLoading ? (
+          <p>Loading account details...</p>
+        ) : selectedAccount ? (
           <div className="accounts-page__overview">
             <div className="accounts-page__overview-header">
               <div className="accounts-page__overview-icon">
@@ -711,7 +766,7 @@ const AccountsPage = () => {
               </div>
             </div>
           </div>
-        )}
+        ) : null}
       </Modal>
 
       {/* Close Account Confirmation */}

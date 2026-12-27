@@ -16,6 +16,7 @@ import CustomerRoute from "./CustomerRoute.jsx";
 import Dashboard from "../dashboard/customer/Dashboard.jsx";
 import ProfilePage from "../modules/profile/ProfilePage.jsx";
 import AccountsPage from "../modules/account/pages/AccountsPage.jsx";
+import AccountMembershipPage from "../modules/account-membership/pages/AccountMembershipPage.jsx";
 import PlatformAdminProfilePage from "../modules/platform-admin/pages/PlatformAdminProfilePage.jsx";
 
 const router = createBrowserRouter([
@@ -67,6 +68,10 @@ const router = createBrowserRouter([
               {
                 path: "/accounts",
                 element: <AccountsPage />,
+              },
+              {
+                path: "/accounts/:accountId/memberships",
+                element: <AccountMembershipPage />,
               },
             ],
           },

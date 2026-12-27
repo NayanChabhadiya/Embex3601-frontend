@@ -1,3 +1,4 @@
+
 const API_ENDPOINTS = Object.freeze({
   // ---------------------------------------------------------------------------
   // Auth Module
@@ -31,6 +32,40 @@ const API_ENDPOINTS = Object.freeze({
     BY_ID: (accountId) => `/accounts/${accountId}`,
     UPDATE: (accountId) => `/accounts/${accountId}`,
     CLOSE: (accountId) => `/accounts/${accountId}/close`,
+  }),
+
+  // ---------------------------------------------------------------------------
+  // Account Membership Module
+  // ---------------------------------------------------------------------------
+
+  ACCOUNT_MEMBERSHIP: Object.freeze({
+    MY_MEMBERSHIPS: "/account-memberships/my",
+    BY_ACCOUNT: (accountId) => `/account-memberships/account/${accountId}`,
+    MANAGEMENT_CONTEXT: (accountId) =>
+      `/account-memberships/account/${accountId}/management-context`,
+    CUSTOMER_LOOKUP: (accountId) =>
+      `/account-memberships/account/${accountId}/customer-lookup`,
+    CREATE: (accountId) => `/account-memberships/account/${accountId}`,
+    UPDATE_ROLE: (accountId, membershipId) =>
+      `/account-memberships/account/${accountId}/${membershipId}/role`,
+    UPDATE_STATUS: (accountId, membershipId) =>
+      `/account-memberships/account/${accountId}/${membershipId}/status`,
+    REVOKE: (accountId, membershipId) =>
+      `/account-memberships/account/${accountId}/${membershipId}/revoke`,
+  }),
+
+  // ---------------------------------------------------------------------------
+  // Role Module
+  // ---------------------------------------------------------------------------
+
+  ROLE: Object.freeze({
+    BY_ACCOUNT: (accountId) => `/roles/account/${accountId}`,
+    CREATE: (accountId) => `/roles/account/${accountId}`,
+    BY_ID: (accountId, roleId) => `/roles/account/${accountId}/${roleId}`,
+    UPDATE: (accountId, roleId) => `/roles/account/${accountId}/${roleId}`,
+    UPDATE_STATUS: (accountId, roleId) =>
+      `/roles/account/${accountId}/${roleId}/status`,
+    DELETE: (accountId, roleId) => `/roles/account/${accountId}/${roleId}`,
   }),
 });
 
