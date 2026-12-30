@@ -7,6 +7,7 @@ import platformAdminReducer from "../modules/platform-admin/store/platform-admin
 import profileReducer from "../modules/profile/store/profile.slice.js";
 import accountReducer from "../modules/account/store/account.slice.js";
 import accountMembershipReducer from "../modules/account-membership/store/account-membership.slice.js";
+import trialManagementReducer from "../modules/trial-management/store/trial-management.slice.js";
 
 const store = configureStore({
   reducer: {
@@ -15,6 +16,7 @@ const store = configureStore({
     profile: profileReducer,
     account: accountReducer,
     accountMembership: accountMembershipReducer,
+    trialManagement: trialManagementReducer,
   },
 
   middleware: (getDefaultMiddleware) =>

@@ -1,4 +1,3 @@
-
 const API_ENDPOINTS = Object.freeze({
   // ---------------------------------------------------------------------------
   // Auth Module
@@ -17,11 +16,10 @@ const API_ENDPOINTS = Object.freeze({
   // ---------------------------------------------------------------------------
   // Platform Admin Module
   // ---------------------------------------------------------------------------
-
   PLATFORM_ADMIN: Object.freeze({
     PROFILE: "/platform-admin/me",
+    ACCOUNTS: "/platform-admin/accounts",
   }),
-
   // ---------------------------------------------------------------------------
   // Account Module
   // ---------------------------------------------------------------------------
@@ -66,6 +64,31 @@ const API_ENDPOINTS = Object.freeze({
     UPDATE_STATUS: (accountId, roleId) =>
       `/roles/account/${accountId}/${roleId}/status`,
     DELETE: (accountId, roleId) => `/roles/account/${accountId}/${roleId}`,
+  }),
+
+  // ---------------------------------------------------------------------------
+  // Trial Configuration Module
+  // ---------------------------------------------------------------------------
+
+  TRIAL_CONFIGURATION: Object.freeze({
+    CREATE: "/trial-configurations",
+    LIST: "/trial-configurations",
+    BY_ID: (configurationId) => `/trial-configurations/${configurationId}`,
+    UPDATE: (configurationId) => `/trial-configurations/${configurationId}`,
+    UPDATE_STATUS: (configurationId) =>
+      `/trial-configurations/${configurationId}/status`,
+    SET_DEFAULT: (configurationId) =>
+      `/trial-configurations/${configurationId}/default`,
+  }),
+
+  // ---------------------------------------------------------------------------
+  // Trial Allocation Module
+  // ---------------------------------------------------------------------------
+
+  TRIAL_ALLOCATION: Object.freeze({
+    LIST: "/trial-allocations",
+    ELIGIBILITY: (userId) => `/trial-allocations/eligibility/${userId}`,
+    BY_ACCOUNT: (accountId) => `/trial-allocations/accounts/${accountId}`,
   }),
 });
 

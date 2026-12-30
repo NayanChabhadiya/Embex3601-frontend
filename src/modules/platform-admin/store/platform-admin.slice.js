@@ -1,6 +1,9 @@
 import { createSlice } from "@reduxjs/toolkit";
 
-import { getPlatformAdminProfile } from "./platform-admin.thunks.js";
+import {
+  getPlatformAdminProfile,
+  getPlatformAdminAccounts,
+} from "./platform-admin.thunks.js";
 
 // -----------------------------------------------------------------------------
 // Initial State
@@ -8,8 +11,22 @@ import { getPlatformAdminProfile } from "./platform-admin.thunks.js";
 
 const initialState = {
   profile: null,
+
+  accounts: [],
+  accountsPagination: {
+    page: 1,
+    limit: 20,
+    total: 0,
+    totalPages: 0,
+    hasNextPage: false,
+    hasPreviousPage: false,
+  },
+
   loading: false,
+  accountsLoading: false,
+
   error: null,
+  accountsError: null,
 };
 
 // -----------------------------------------------------------------------------
@@ -27,13 +44,24 @@ const platformAdminSlice = createSlice({
       state.error = null;
     },
 
+    clearPlatformAdminAccounts: (state) => {
+      state.accounts = [];
+      state.accountsPagination = initialState.accountsPagination;
+      state.accountsError = null;
+    },
+
     clearPlatformAdminError: (state) => {
       state.error = null;
+      state.accountsError = null;
     },
   },
 
   extraReducers: (builder) => {
     builder
+      // -----------------------------------------------------------------------
+      // Get Platform Admin Profile
+      // -----------------------------------------------------------------------
+
       .addCase(getPlatformAdminProfile.pending, (state) => {
         state.loading = true;
         state.error = null;
@@ -50,6 +78,32 @@ const platformAdminSlice = createSlice({
         state.loading = false;
         state.error =
           action.payload || "Failed to fetch Platform Admin profile.";
+      })
+
+      // -----------------------------------------------------------------------
+      // Get Platform Admin Accounts
+      // -----------------------------------------------------------------------
+
+      .addCase(getPlatformAdminAccounts.pending, (state) => {
+        state.accountsLoading = true;
+        state.accountsError = null;
+      })
+
+      .addCase(getPlatformAdminAccounts.fulfilled, (state, action) => {
+        state.accountsLoading = false;
+        state.accountsError = null;
+
+        state.accounts = action.payload?.data || [];
+
+        state.accountsPagination = {
+          ...initialState.accountsPagination,
+          ...(action.payload?.meta || {}),
+        };
+      })
+
+      .addCase(getPlatformAdminAccounts.rejected, (state, action) => {
+        state.accountsLoading = false;
+        state.accountsError = action.payload || "Failed to fetch Accounts.";
       });
   },
 });
@@ -58,8 +112,11 @@ const platformAdminSlice = createSlice({
 // Actions
 // -----------------------------------------------------------------------------
 
-export const { clearPlatformAdminProfile, clearPlatformAdminError } =
-  platformAdminSlice.actions;
+export const {
+  clearPlatformAdminProfile,
+  clearPlatformAdminAccounts,
+  clearPlatformAdminError,
+} = platformAdminSlice.actions;
 
 // -----------------------------------------------------------------------------
 // Reducer

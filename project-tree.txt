@@ -219,6 +219,8 @@ F:\EMBEX INTERNATIONAL PVT LTD\WEBSITE\EMBEX3601\EMBEX3601-FRONTEND\SRC
 |   |           
 |   +---platform-admin
 |   |   +---pages
+|   |   |       platform-admin-accounts.scss
+|   |   |       PlatformAdminAccountsPage.jsx
 |   |   |       PlatformAdminProfilePage.jsx
 |   |   |       
 |   |   +---services
@@ -241,12 +243,27 @@ F:\EMBEX INTERNATIONAL PVT LTD\WEBSITE\EMBEX3601\EMBEX3601-FRONTEND\SRC
 |   |           profile.slice.js
 |   |           profile.thunks.js
 |   |           
-|   \---public
-|       \---pages
-|           \---not-found
-|                   index.js
-|                   NotFound.jsx
-|                   
+|   +---public
+|   |   \---pages
+|   |       \---not-found
+|   |               index.js
+|   |               NotFound.jsx
+|   |               
+|   \---trial-management
+|       +---pages
+|       |       trial-allocations.scss
+|       |       trial-configurations.scss
+|       |       TrialAllocationsPage.jsx
+|       |       TrialConfigurationsPage.jsx
+|       |       
+|       +---services
+|       |       trial-management.service.js
+|       |       
+|       \---store
+|               trial-management.selectors.js
+|               trial-management.slice.js
+|               trial-management.thunks.js
+|               
 +---router
 |       CustomerRoute.jsx
 |       index.jsx

@@ -15,6 +15,19 @@ const platformAdminService = Object.freeze({
 
     return response.data;
   },
+
+  // ---------------------------------------------------------------------------
+  // Get Accounts
+  // ---------------------------------------------------------------------------
+
+  getAccounts: async (params = {}) => {
+    const response = await apiClient.get(
+      API_ENDPOINTS.PLATFORM_ADMIN.ACCOUNTS,
+      { params },
+    );
+
+    return response.data;
+  },
 });
 
 export default platformAdminService;

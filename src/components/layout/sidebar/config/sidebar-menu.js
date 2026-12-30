@@ -12,7 +12,29 @@ export const SIDEBAR_MENU = [
     type: "group",
     label: "Platform Administration",
     access: "platform-admin",
-    children: [],
+    children: [
+      {
+        key: "accounts",
+        type: "item",
+        label: "Accounts",
+        path: "/platform-admin/accounts",
+        icon: "building-2",
+      },
+      {
+        key: "trial-configurations",
+        type: "item",
+        label: "Trial Configurations",
+        path: "/platform-admin/trial-configurations",
+        icon: "settings",
+      },
+      {
+        key: "trial-allocations",
+        type: "item",
+        label: "Trial Allocations",
+        path: "/platform-admin/trial-allocations",
+        icon: "clipboard-list",
+      },
+    ],
   },
 
   {

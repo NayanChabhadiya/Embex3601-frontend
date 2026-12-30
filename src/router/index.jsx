@@ -18,6 +18,9 @@ import ProfilePage from "../modules/profile/ProfilePage.jsx";
 import AccountsPage from "../modules/account/pages/AccountsPage.jsx";
 import AccountMembershipPage from "../modules/account-membership/pages/AccountMembershipPage.jsx";
 import PlatformAdminProfilePage from "../modules/platform-admin/pages/PlatformAdminProfilePage.jsx";
+import TrialConfigurationsPage from "../modules/trial-management/pages/TrialConfigurationsPage.jsx";
+import TrialAllocationsPage from "../modules/trial-management/pages/TrialAllocationsPage.jsx";
+import PlatformAdminAccountsPage from "../modules/platform-admin/pages/PlatformAdminAccountsPage.jsx";
 
 const router = createBrowserRouter([
   // PUBLIC ROUTES
@@ -88,6 +91,18 @@ const router = createBrowserRouter([
               {
                 path: "/platform-admin",
                 element: <PlatformAdminProfilePage />,
+              },
+              {
+                path: "/platform-admin/accounts",
+                element: <PlatformAdminAccountsPage />,
+              },
+              {
+                path: "/platform-admin/trial-configurations",
+                element: <TrialConfigurationsPage />,
+              },
+              {
+                path: "/platform-admin/trial-allocations",
+                element: <TrialAllocationsPage />,
               },
             ],
           },

@@ -20,3 +20,20 @@ export const getPlatformAdminProfile = createAsyncThunk(
     }
   },
 );
+
+// -----------------------------------------------------------------------------
+// Get Platform Admin Accounts
+// -----------------------------------------------------------------------------
+
+export const getPlatformAdminAccounts = createAsyncThunk(
+  "platformAdmin/getAccounts",
+  async (params = {}, { rejectWithValue }) => {
+    try {
+      return await platformAdminService.getAccounts(params);
+    } catch (error) {
+      return rejectWithValue(
+        error?.response?.data || error?.message || "Failed to fetch Accounts.",
+      );
+    }
+  },
+);

@@ -1,0 +1,203 @@
+.trial-allocations-page {
+  width: 100%;
+
+  // ---------------------------------------------------------------------------
+  // Row Actions and Identifiers
+  // ---------------------------------------------------------------------------
+
+  &__row-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  &__identifier {
+    max-width: 180px;
+    color: var(--color-text-secondary, #6b7280);
+    font-size: 11px;
+    font-family: monospace;
+    overflow-wrap: anywhere;
+  }
+
+  // ---------------------------------------------------------------------------
+  // Filter Modal
+  // ---------------------------------------------------------------------------
+
+  &__filter-form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  // ---------------------------------------------------------------------------
+  // Overview Modal
+  // ---------------------------------------------------------------------------
+
+  &__overview {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  &__overview-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 18px;
+    background: var(--color-background-secondary, #f8fafc);
+    border: 1px solid var(--color-border, #e5e7eb);
+    border-radius: 10px;
+
+    > .badge {
+      margin-left: auto;
+    }
+  }
+
+  &__overview-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+    border-radius: 12px;
+    background: var(--color-primary-light, #eaf0ff);
+    color: var(--color-primary, #2563eb);
+    font-size: 20px;
+    font-weight: 700;
+  }
+
+  &__overview-heading {
+    min-width: 0;
+
+    h3 {
+      margin: 0 0 5px;
+      color: var(--color-text-primary, #111827);
+      font-size: 16px;
+      font-weight: 700;
+      overflow-wrap: anywhere;
+    }
+
+    p {
+      margin: 0;
+      color: var(--color-text-secondary, #6b7280);
+      font-size: 12px;
+      font-family: monospace;
+      overflow-wrap: anywhere;
+    }
+  }
+
+  &__overview-section {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+
+    h4 {
+      margin: 0;
+      color: var(--color-text-primary, #1f2937);
+      font-size: 14px;
+      font-weight: 650;
+    }
+  }
+
+  &__overview-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  &__overview-item {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+    padding: 14px;
+    border: 1px solid var(--color-border, #e5e7eb);
+    border-radius: 9px;
+    background: var(--color-surface, #ffffff);
+
+    span {
+      color: var(--color-text-secondary, #6b7280);
+      font-size: 12px;
+      font-weight: 500;
+    }
+
+    strong {
+      color: var(--color-text-primary, #1f2937);
+      font-size: 13px;
+      font-weight: 600;
+      overflow-wrap: anywhere;
+    }
+
+    &--full {
+      grid-column: 1 / -1;
+    }
+  }
+
+  // ---------------------------------------------------------------------------
+  // Error
+  // ---------------------------------------------------------------------------
+
+  &__error {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+
+    p {
+      margin: 0;
+      color: var(--color-danger, #dc2626);
+      font-size: 13px;
+    }
+  }
+}
+
+// -----------------------------------------------------------------------------
+// Responsive
+// -----------------------------------------------------------------------------
+
+@media (max-width: 768px) {
+  .trial-allocations-page {
+    &__row-actions {
+      justify-content: flex-start;
+    }
+  }
+}
+
+@media (max-width: 600px) {
+  .trial-allocations-page {
+    &__overview {
+      gap: 18px;
+    }
+
+    &__overview-grid {
+      grid-template-columns: 1fr;
+    }
+
+    &__overview-item--full {
+      grid-column: auto;
+    }
+
+    &__overview-header {
+      flex-wrap: wrap;
+      padding: 14px;
+    }
+
+    &__overview-header > .badge {
+      margin-left: 0;
+    }
+
+    &__overview-icon {
+      width: 42px;
+      height: 42px;
+    }
+
+    &__error {
+      align-items: flex-start;
+      flex-direction: column;
+    }
+  }
+}
