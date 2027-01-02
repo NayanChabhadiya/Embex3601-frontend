@@ -21,6 +21,7 @@ import PlatformAdminProfilePage from "../modules/platform-admin/pages/PlatformAd
 import TrialConfigurationsPage from "../modules/trial-management/pages/TrialConfigurationsPage.jsx";
 import TrialAllocationsPage from "../modules/trial-management/pages/TrialAllocationsPage.jsx";
 import PlatformAdminAccountsPage from "../modules/platform-admin/pages/PlatformAdminAccountsPage.jsx";
+import FeaturesPage from "../modules/feature/pages/FeaturesPage.jsx";
 
 const router = createBrowserRouter([
   // PUBLIC ROUTES
@@ -95,6 +96,10 @@ const router = createBrowserRouter([
               {
                 path: "/platform-admin/accounts",
                 element: <PlatformAdminAccountsPage />,
+              },
+              {
+                path: "/platform-admin/features",
+                element: <FeaturesPage />,
               },
               {
                 path: "/platform-admin/trial-configurations",

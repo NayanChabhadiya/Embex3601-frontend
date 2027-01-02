@@ -67,6 +67,19 @@ const API_ENDPOINTS = Object.freeze({
   }),
 
   // ---------------------------------------------------------------------------
+  // Feature Module
+  // ---------------------------------------------------------------------------
+
+  FEATURE: Object.freeze({
+    CREATE: "/features",
+    LIST: "/features",
+    BY_ID: (featureId) => `/features/${featureId}`,
+    UPDATE: (featureId) => `/features/${featureId}`,
+    UPDATE_STATUS: (featureId) => `/features/${featureId}/status`,
+    DELETE: (featureId) => `/features/${featureId}`,
+  }),
+
+  // ---------------------------------------------------------------------------
   // Trial Configuration Module
   // ---------------------------------------------------------------------------
 

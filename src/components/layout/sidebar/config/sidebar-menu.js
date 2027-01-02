@@ -21,6 +21,13 @@ export const SIDEBAR_MENU = [
         icon: "building-2",
       },
       {
+        key: "features",
+        type: "item",
+        label: "Features",
+        path: "/platform-admin/features",
+        icon: "layers",
+      },
+      {
         key: "trial-configurations",
         type: "item",
         label: "Trial Configurations",
